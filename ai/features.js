@@ -112,17 +112,17 @@ function DG_restricted_Get(dgstring) {
 })();
 
 (function () {
-    const top = DG_restricted_Get("top");
-    const middle = DG_restricted_Get("middle");
-    const bottom = DG_restricted_Get("bottom");
+  const top = DG_restricted_Get("top");
+  const middle = DG_restricted_Get("middle");
+  const bottom = DG_restricted_Get("bottom");
 
-    if (!top || !middle || !bottom) {
-        console.warn("AI takeover: missing containers.");
-        return;
-    }
+  if (!top || !middle || !bottom) {
+    console.warn("AI takeover: missing containers.");
+    return;
+  }
 
-    const style = document.createElement("style");
-    style.textContent = `
+  const style = document.createElement("style");
+  style.textContent = `
         .ai-takeover {
             padding: 16px;
             margin: 12px 0;
@@ -162,96 +162,96 @@ function DG_restricted_Get(dgstring) {
         }
     `;
 
-    document.head.appendChild(style);
+  document.head.appendChild(style);
 
-    // TOP: Control center
-    const control = document.createElement("section");
-    control.className = "ai-takeover";
+  // TOP: Control center
+  const control = document.createElement("section");
+  control.className = "ai-takeover";
 
-    control.innerHTML = `
+  control.innerHTML = `
         <h2>AI CONTROL CENTER</h2>
         <p>Three containers. Questionable decisions.</p>
         <button id="ai-launch">Generate event</button>
         <button id="ai-clear">Clear log</button>
     `;
 
-    top.appendChild(control);
+  top.appendChild(control);
 
-    // MIDDLE: Random event generator
-    const generator = document.createElement("section");
-    generator.className = "ai-takeover";
+  // MIDDLE: Random event generator
+  const generator = document.createElement("section");
+  generator.className = "ai-takeover";
 
-    generator.innerHTML = `
+  generator.innerHTML = `
         <h2>EVENT GENERATOR</h2>
         <div id="ai-event-output">Awaiting instructions...</div>
     `;
 
-    middle.appendChild(generator);
+  middle.appendChild(generator);
 
-    // BOTTOM: Event log
-    const log = document.createElement("section");
-    log.className = "ai-takeover";
+  // BOTTOM: Event log
+  const log = document.createElement("section");
+  log.className = "ai-takeover";
 
-    log.innerHTML = `
+  log.innerHTML = `
         <h2>EVENT HISTORY</h2>
         <div id="ai-event-log">No events yet.</div>
     `;
 
-    bottom.appendChild(log);
+  bottom.appendChild(log);
 
-    const events = [
-        "A suspiciously large number appeared.",
-        "The webpage has questioned its existence.",
-        "A random variable escaped its scope.",
-        "The CSS department has resigned.",
-        "An undocumented feature has been discovered.",
-        "A div has developed an attitude.",
-        "The browser is pretending nothing happened.",
-        "A pixel has gone missing.",
-        "The DOM tree has requested a vacation.",
-        "An event listener heard something.",
-        "The JavaScript engine is mildly concerned.",
-        "A semicolon has been misplaced."
+  const events = [
+    "A suspiciously large number appeared.",
+    "The webpage has questioned its existence.",
+    "A random variable escaped its scope.",
+    "The CSS department has resigned.",
+    "An undocumented feature has been discovered.",
+    "A div has developed an attitude.",
+    "The browser is pretending nothing happened.",
+    "A pixel has gone missing.",
+    "The DOM tree has requested a vacation.",
+    "An event listener heard something.",
+    "The JavaScript engine is mildly concerned.",
+    "A semicolon has been misplaced.",
+  ];
+
+  let eventCount = 0;
+
+  function generateEvent() {
+    const event = events[
+      Math.floor(Math.random() * events.length)
     ];
 
-    let eventCount = 0;
+    eventCount++;
 
-    function generateEvent() {
-        const event = events[
-            Math.floor(Math.random() * events.length)
-        ];
+    document.getElementById("ai-event-output")
+      .textContent = event;
 
-        eventCount++;
+    const entry = document.createElement("p");
+    entry.textContent = "#" + eventCount + " - " + event;
 
-        document.getElementById("ai-event-output")
-            .textContent = event;
+    document.getElementById("ai-event-log")
+      .prepend(entry);
+  }
 
-        const entry = document.createElement("p");
-        entry.textContent = "#" + eventCount + " - " + event;
+  document.getElementById("ai-launch")
+    .addEventListener("click", generateEvent);
 
-        document.getElementById("ai-event-log")
-            .prepend(entry);
-    }
+  document.getElementById("ai-clear")
+    .addEventListener("click", function () {
+      eventCount = 0;
 
-    document.getElementById("ai-launch")
-        .addEventListener("click", generateEvent);
+      document.getElementById("ai-event-log")
+        .textContent = "Log cleared.";
 
-    document.getElementById("ai-clear")
-        .addEventListener("click", function () {
-            eventCount = 0;
+      document.getElementById("ai-event-output")
+        .textContent = "Awaiting instructions...";
+    });
 
-            document.getElementById("ai-event-log")
-                .textContent = "Log cleared.";
+  // BONUS: An isolated terminal inside an iframe
+  const terminal = document.createElement("section");
+  terminal.className = "ai-takeover";
 
-            document.getElementById("ai-event-output")
-                .textContent = "Awaiting instructions...";
-        });
-
-    // BONUS: An isolated terminal inside an iframe
-    const terminal = document.createElement("section");
-    terminal.className = "ai-takeover";
-
-    terminal.innerHTML = `
+  terminal.innerHTML = `
         <h2>ISOLATED TERMINAL</h2>
         <iframe
             title="Random webpage terminal"
@@ -267,5 +267,5 @@ function DG_restricted_Get(dgstring) {
         </iframe>
     `;
 
-    middle.appendChild(terminal);
+  middle.appendChild(terminal);
 })();
