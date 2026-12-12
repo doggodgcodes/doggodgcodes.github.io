@@ -53,6 +53,8 @@ checkNewsUpdate("10-31", "🎃 Halloween time! 🎃");
 
 checkNewsUpdate("11-20", "placeholder year test its {YEAR}");
 
+checkNewsUpdate("12-12", "test");
+
 checkNewsUpdate("12-25", "🌲 Christmas time! 🌲");
 
 checkNewsUpdate("12-31", "NEW YEAR'S EVE");
