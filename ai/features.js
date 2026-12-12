@@ -110,3 +110,162 @@ function DG_restricted_Get(dgstring) {
   });
 
 })();
+
+(function () {
+    const top = DG_restricted_Get("top");
+    const middle = DG_restricted_Get("middle");
+    const bottom = DG_restricted_Get("bottom");
+
+    if (!top || !middle || !bottom) {
+        console.warn("AI takeover: missing containers.");
+        return;
+    }
+
+    const style = document.createElement("style");
+    style.textContent = `
+        .ai-takeover {
+            padding: 16px;
+            margin: 12px 0;
+            border: 2px solid #a855f7;
+            border-radius: 12px;
+            background: #130d20;
+            color: #e9d5ff;
+            font-family: monospace;
+        }
+
+        .ai-takeover button {
+            background: #7e22ce;
+            color: white;
+            border: 1px solid #c084fc;
+            padding: 9px 14px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .ai-takeover button:hover {
+            background: #a855f7;
+        }
+
+        .ai-takeover iframe {
+            width: 100%;
+            height: 220px;
+            border: 1px solid #a855f7;
+            border-radius: 8px;
+            background: #090909;
+        }
+
+        #ai-event-output {
+            min-height: 50px;
+            overflow-wrap: anywhere;
+            color: #c4b5fd;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    // TOP: Control center
+    const control = document.createElement("section");
+    control.className = "ai-takeover";
+
+    control.innerHTML = `
+        <h2>AI CONTROL CENTER</h2>
+        <p>Three containers. Questionable decisions.</p>
+        <button id="ai-launch">Generate event</button>
+        <button id="ai-clear">Clear log</button>
+    `;
+
+    top.appendChild(control);
+
+    // MIDDLE: Random event generator
+    const generator = document.createElement("section");
+    generator.className = "ai-takeover";
+
+    generator.innerHTML = `
+        <h2>EVENT GENERATOR</h2>
+        <div id="ai-event-output">Awaiting instructions...</div>
+    `;
+
+    middle.appendChild(generator);
+
+    // BOTTOM: Event log
+    const log = document.createElement("section");
+    log.className = "ai-takeover";
+
+    log.innerHTML = `
+        <h2>EVENT HISTORY</h2>
+        <div id="ai-event-log">No events yet.</div>
+    `;
+
+    bottom.appendChild(log);
+
+    const events = [
+        "A suspiciously large number appeared.",
+        "The webpage has questioned its existence.",
+        "A random variable escaped its scope.",
+        "The CSS department has resigned.",
+        "An undocumented feature has been discovered.",
+        "A div has developed an attitude.",
+        "The browser is pretending nothing happened.",
+        "A pixel has gone missing.",
+        "The DOM tree has requested a vacation.",
+        "An event listener heard something.",
+        "The JavaScript engine is mildly concerned.",
+        "A semicolon has been misplaced."
+    ];
+
+    let eventCount = 0;
+
+    function generateEvent() {
+        const event = events[
+            Math.floor(Math.random() * events.length)
+        ];
+
+        eventCount++;
+
+        document.getElementById("ai-event-output")
+            .textContent = event;
+
+        const entry = document.createElement("p");
+        entry.textContent = "#" + eventCount + " - " + event;
+
+        document.getElementById("ai-event-log")
+            .prepend(entry);
+    }
+
+    document.getElementById("ai-launch")
+        .addEventListener("click", generateEvent);
+
+    document.getElementById("ai-clear")
+        .addEventListener("click", function () {
+            eventCount = 0;
+
+            document.getElementById("ai-event-log")
+                .textContent = "Log cleared.";
+
+            document.getElementById("ai-event-output")
+                .textContent = "Awaiting instructions...";
+        });
+
+    // BONUS: An isolated terminal inside an iframe
+    const terminal = document.createElement("section");
+    terminal.className = "ai-takeover";
+
+    terminal.innerHTML = `
+        <h2>ISOLATED TERMINAL</h2>
+        <iframe
+            title="Random webpage terminal"
+            sandbox=""
+            srcdoc="
+                <body style='background:#090909;color:#00ff88;font-family:monospace;padding:15px'>
+                <h3>WEBPAGE TERMINAL v0.1</h3>
+                <p>System operational.</p>
+                <p>Awaiting absolutely nothing.</p>
+                <p>01100001 01101001</p>
+                </body>
+            ">
+        </iframe>
+    `;
+
+    middle.appendChild(terminal);
+})();
