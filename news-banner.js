@@ -11,7 +11,7 @@ function checkNewsUpdate(targetMonthDay, newMessage) {
   const banner = document.getElementById("news-banner");
 
   // If today is equal to the switch date, update the banner!
-  if (today == switchDate) {
+  if (today.getMonth() === switchDate.getMonth() && today.getDate() === switchDate.getDate()) {
     if (banner) {
       banner.textContent = Message;
       console.log("News updated for " + targetMonthDay);
