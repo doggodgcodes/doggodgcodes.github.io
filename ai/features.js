@@ -17,9 +17,9 @@ function DG_restricted_Get(dgstring) {
 // ==========================================
 
 (function () {
-    const style = document.createElement("style");
+  const style = document.createElement("style");
 
-    style.textContent = `
+  style.textContent = `
         #ai-chaos-panel {
             position: fixed;
             bottom: 20px;
@@ -59,54 +59,54 @@ function DG_restricted_Get(dgstring) {
         }
     `;
 
-    document.head.appendChild(style);
+  document.head.appendChild(style);
 
-    const panel = document.createElement("div");
-    panel.id = "ai-chaos-panel";
+  const panel = document.createElement("div");
+  panel.id = "ai-chaos-panel";
 
-    const chaosButton = document.createElement("button");
-    chaosButton.textContent = "CHAOS";
+  const chaosButton = document.createElement("button");
+  chaosButton.textContent = "CHAOS";
 
-    const resetButton = document.createElement("button");
-    resetButton.textContent = "RESET";
+  const resetButton = document.createElement("button");
+  resetButton.textContent = "RESET";
 
-    panel.append(chaosButton, resetButton);
-    document.body.appendChild(panel);
+  panel.append(chaosButton, resetButton);
+  document.body.appendChild(panel);
 
-    let chaosActive = false;
+  let chaosActive = false;
 
-    chaosButton.addEventListener("click", function () {
-        chaosActive = true;
+  chaosButton.addEventListener("click", function () {
+    chaosActive = true;
 
-        document.body.style.filter =
+    document.body.style.filter =
             `hue-rotate(${Math.random() * 360}deg)`;
 
-        document.body.style.backgroundColor =
+    document.body.style.backgroundColor =
             `hsl(${Math.random() * 360}, 60%, 15%)`;
 
-        document.querySelectorAll(
-            "h1, h2, p, button, img"
-        ).forEach(function (element) {
-            if (element.closest("#ai-chaos-panel")) return;
+    document.querySelectorAll(
+      "h1, h2, p, button, img",
+    ).forEach(function (element) {
+      if (element.closest("#ai-chaos-panel")) return;
 
-            element.classList.add("ai-chaos-effect");
-        });
-
-        chaosButton.textContent = "MORE CHAOS";
+      element.classList.add("ai-chaos-effect");
     });
 
-    resetButton.addEventListener("click", function () {
-        chaosActive = false;
+    chaosButton.textContent = "MORE CHAOS";
+  });
 
-        document.body.style.filter = "";
-        document.body.style.backgroundColor = "";
+  resetButton.addEventListener("click", function () {
+    chaosActive = false;
 
-        document.querySelectorAll(".ai-chaos-effect")
-            .forEach(function (element) {
-                element.classList.remove("ai-chaos-effect");
-            });
+    document.body.style.filter = "";
+    document.body.style.backgroundColor = "";
 
-        chaosButton.textContent = "CHAOS";
-    });
+    document.querySelectorAll(".ai-chaos-effect")
+      .forEach(function (element) {
+        element.classList.remove("ai-chaos-effect");
+      });
+
+    chaosButton.textContent = "CHAOS";
+  });
 
 })();
