@@ -14,14 +14,12 @@ function checkNewsUpdate(targetMonthDay, newMessage) {
   if (today.getMonth() === switchDate.getMonth() && today.getDate() === switchDate.getDate()) {
     if (banner) {
       banner.textContent = Message;
-      console.log("News updated for " + targetMonthDay);
     }
   }
   else {
     if (banner) {
       let noNewsMsgs = ["No news today.", "There isn't any news today.", "There is no news today.", "No news."];
       banner.textContent = noNewsMsgs[Math.floor(Math.random()*noNewsMsgs.length)];
-      console.log("Nothing new");
     }
   }
 }
