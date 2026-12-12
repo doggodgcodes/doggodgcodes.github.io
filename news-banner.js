@@ -1,3 +1,4 @@
+import randomInt from "/random/randomNumber.js";
 // credits to google gemini 3.5 flash for coding almost all of this one script
 
 function checkNewsUpdate(targetMonthDay, newMessage) {
@@ -19,8 +20,16 @@ function checkNewsUpdate(targetMonthDay, newMessage) {
   else {
     if (banner) {
       let noNewsMsgs = ["No news today.", "There isn't any news today.", "There is no news today.", "No news."];
-      banner.textContent = noNewsMsgs[Math.floor(Math.random()*noNewsMsgs.length)];
+      banner.textContent = noNewsMsgs[randomInt(noNewsMsgs.length)];
     }
+  }
+  const number = randomInt(3);
+  if (number == 1) {
+    const emojis = ["📰", "😮"];
+    banner.textContent += emojis[randomInt(emojis.length)];
+  } else if (number == 2) {
+    const emojis = ["📰", "😮"];
+    banner.textContent = emojis[randomInt(emojis.length)] + banner.textContent;
   }
 }
 
