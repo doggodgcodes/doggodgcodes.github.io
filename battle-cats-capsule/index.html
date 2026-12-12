@@ -34,7 +34,7 @@
         border-radius: 20px;
         box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
         width: 100%;
-        max-width: 800px;
+        max-width: 80vw;
         padding: 30px;
       }
       h1 { font-size: 2.5em; color: #FF6B9D; text-align: center; margin-bottom: 10px; }
@@ -125,6 +125,7 @@
             <button class="pull-btn pull-1" onclick="pullCapsule(1)">Pull 1x (150 CF)</button>
             <button class="pull-btn pull-10" onclick="pullCapsule(10)">Pull 10x (1500 CF)</button>
             <button class="pull-btn pull-11" onclick="pullCapsule(11)">Pull 11x (1500 CF)</button>
+            <button class="pull-btn pull-255" onclick="pullCapsule(255)">Pull 255x (10000 CF)</button>
           </div>
         </div>
 
@@ -223,7 +224,14 @@
     }
 
     function pullCapsule(count) {
-      let cost = (count === 1) ? 150 : 1500;
+      let cost;
+      if (count === 1) {
+        cost = 150;
+      } else if (count === 10 || count === 11) {
+        cost = 1500;
+      } else {
+        cost = 10000;
+      }
       if (catFood < cost) return;
       catFood -= cost;
       roll(count, false);
