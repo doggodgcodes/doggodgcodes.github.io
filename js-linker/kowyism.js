@@ -3,7 +3,7 @@ console.log("doggodgcodes script loaded");
 // iframe.src = "https://minechicken98.github.io/pokemon-frost/";
 // document.body.appendChild(iframe);
 const button = document.createElement("button");
-button.onclick = () => { 
+button.onclick = () => {
   document.querySelector("link").remove();
   document.body.style.backgroundColor = "black";
 };

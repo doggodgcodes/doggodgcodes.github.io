@@ -20,44 +20,44 @@ function DG_restricted_Get(dgstring) {
   const style = document.createElement("style");
 
   style.textContent = `
-        #ai-chaos-panel {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 999999;
-            display: flex;
-            gap: 8px;
-            font-family: monospace;
-        }
+  #ai-chaos-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+    display: flex;
+    gap: 8px;
+    font-family: monospace;
+  }
 
-        #ai-chaos-panel button {
-            padding: 12px 16px;
-            background: #171717;
-            color: #00ff88;
-            border: 2px solid #00ff88;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: monospace;
-            box-shadow: 0 0 12px #00ff8855;
-        }
+  #ai-chaos-panel button {
+    padding: 12px 16px;
+    background: #171717;
+    color: #00ff88;
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: monospace;
+    box-shadow: 0 0 12px #00ff8855;
+  }
 
-        #ai-chaos-panel button:hover {
-            background: #00ff88;
-            color: black;
-        }
+  #ai-chaos-panel button:hover {
+    background: #00ff88;
+    color: black;
+  }
 
-        .ai-chaos-effect {
-            animation: ai-chaos-shake 0.15s infinite;
-        }
+  .ai-chaos-effect {
+    animation: ai-chaos-shake 0.15s infinite;
+  }
 
-        @keyframes ai-chaos-shake {
-            0% { transform: translate(0, 0) rotate(0); }
-            25% { transform: translate(2px, -2px) rotate(0.5deg); }
-            50% { transform: translate(-2px, 2px) rotate(-0.5deg); }
-            75% { transform: translate(2px, 2px) rotate(0.5deg); }
-            100% { transform: translate(0, 0) rotate(0); }
-        }
-    `;
+  @keyframes ai-chaos-shake {
+    0% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(2px, -2px) rotate(0.5deg); }
+    50% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+    75% { transform: translate(2px, 2px) rotate(0.5deg); }
+    100% { transform: translate(0, 0) rotate(0); }
+  }
+  `;
 
   document.head.appendChild(style);
 
@@ -79,13 +79,13 @@ function DG_restricted_Get(dgstring) {
     chaosActive = true;
 
     document.body.style.filter =
-            `hue-rotate(${Math.random() * 360}deg)`;
+    `hue-rotate(${Math.random() * 360}deg)`;
 
     document.body.style.backgroundColor =
-            `hsl(${Math.random() * 360}, 60%, 15%)`;
+    `hsl(${Math.random() * 360}, 60%, 15%)`;
 
     document.querySelectorAll(
-      "h1, h2, p, button, img",
+    "h1, h2, p, button, img",
     ).forEach(function (element) {
       if (element.closest("#ai-chaos-panel")) return;
 
@@ -102,9 +102,9 @@ function DG_restricted_Get(dgstring) {
     document.body.style.backgroundColor = "";
 
     document.querySelectorAll(".ai-chaos-effect")
-      .forEach(function (element) {
-        element.classList.remove("ai-chaos-effect");
-      });
+    .forEach(function (element) {
+      element.classList.remove("ai-chaos-effect");
+    });
 
     chaosButton.textContent = "CHAOS";
   });
@@ -123,44 +123,44 @@ function DG_restricted_Get(dgstring) {
 
   const style = document.createElement("style");
   style.textContent = `
-        .ai-takeover {
-            padding: 16px;
-            margin: 12px 0;
-            border: 2px solid #a855f7;
-            border-radius: 12px;
-            background: #130d20;
-            color: #e9d5ff;
-            font-family: monospace;
-        }
+  .ai-takeover {
+    padding: 16px;
+    margin: 12px 0;
+    border: 2px solid #a855f7;
+    border-radius: 12px;
+    background: #130d20;
+    color: #e9d5ff;
+    font-family: monospace;
+  }
 
-        .ai-takeover button {
-            background: #7e22ce;
-            color: white;
-            border: 1px solid #c084fc;
-            padding: 9px 14px;
-            margin: 5px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+  .ai-takeover button {
+    background: #7e22ce;
+    color: white;
+    border: 1px solid #c084fc;
+    padding: 9px 14px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
 
-        .ai-takeover button:hover {
-            background: #a855f7;
-        }
+  .ai-takeover button:hover {
+    background: #a855f7;
+  }
 
-        .ai-takeover iframe {
-            width: 100%;
-            height: 220px;
-            border: 1px solid #a855f7;
-            border-radius: 8px;
-            background: #090909;
-        }
+  .ai-takeover iframe {
+    width: 100%;
+    height: 220px;
+    border: 1px solid #a855f7;
+    border-radius: 8px;
+    background: #090909;
+  }
 
-        #ai-event-output {
-            min-height: 50px;
-            overflow-wrap: anywhere;
-            color: #c4b5fd;
-        }
-    `;
+  #ai-event-output {
+    min-height: 50px;
+    overflow-wrap: anywhere;
+    color: #c4b5fd;
+  }
+  `;
 
   document.head.appendChild(style);
 
@@ -169,103 +169,103 @@ function DG_restricted_Get(dgstring) {
   control.className = "ai-takeover";
 
   control.innerHTML = `
-        <h2>AI CONTROL CENTER</h2>
-        <p>Three containers. Questionable decisions.</p>
-        <button id="ai-launch">Generate event</button>
-        <button id="ai-clear">Clear log</button>
+  <h2>AI CONTROL CENTER</h2>
+  <p>Three containers. Questionable decisions.</p>
+    <button id="ai-launch">Generate event</button>
+    <button id="ai-clear">Clear log</button>
     `;
 
-  top.appendChild(control);
+    top.appendChild(control);
 
-  // MIDDLE: Random event generator
-  const generator = document.createElement("section");
-  generator.className = "ai-takeover";
+    // MIDDLE: Random event generator
+    const generator = document.createElement("section");
+    generator.className = "ai-takeover";
 
-  generator.innerHTML = `
-        <h2>EVENT GENERATOR</h2>
-        <div id="ai-event-output">Awaiting instructions...</div>
+    generator.innerHTML = `
+    <h2>EVENT GENERATOR</h2>
+    <div id="ai-event-output">Awaiting instructions...</div>
     `;
 
-  middle.appendChild(generator);
+    middle.appendChild(generator);
 
-  // BOTTOM: Event log
-  const log = document.createElement("section");
-  log.className = "ai-takeover";
+    // BOTTOM: Event log
+    const log = document.createElement("section");
+    log.className = "ai-takeover";
 
-  log.innerHTML = `
-        <h2>EVENT HISTORY</h2>
-        <div id="ai-event-log">No events yet.</div>
+    log.innerHTML = `
+    <h2>EVENT HISTORY</h2>
+    <div id="ai-event-log">No events yet.</div>
     `;
 
-  bottom.appendChild(log);
+    bottom.appendChild(log);
 
-  const events = [
-    "A suspiciously large number appeared.",
-    "The webpage has questioned its existence.",
-    "A random variable escaped its scope.",
-    "The CSS department has resigned.",
-    "An undocumented feature has been discovered.",
-    "A div has developed an attitude.",
-    "The browser is pretending nothing happened.",
-    "A pixel has gone missing.",
-    "The DOM tree has requested a vacation.",
-    "An event listener heard something.",
-    "The JavaScript engine is mildly concerned.",
-    "A semicolon has been misplaced.",
-  ];
-
-  let eventCount = 0;
-
-  function generateEvent() {
-    const event = events[
-      Math.floor(Math.random() * events.length)
+    const events = [
+      "A suspiciously large number appeared.",
+      "The webpage has questioned its existence.",
+      "A random variable escaped its scope.",
+      "The CSS department has resigned.",
+      "An undocumented feature has been discovered.",
+      "A div has developed an attitude.",
+      "The browser is pretending nothing happened.",
+      "A pixel has gone missing.",
+      "The DOM tree has requested a vacation.",
+      "An event listener heard something.",
+      "The JavaScript engine is mildly concerned.",
+      "A semicolon has been misplaced.",
     ];
 
-    eventCount++;
+    let eventCount = 0;
 
-    document.getElementById("ai-event-output")
+    function generateEvent() {
+      const event = events[
+        Math.floor(Math.random() * events.length)
+      ];
+
+      eventCount++;
+
+      document.getElementById("ai-event-output")
       .textContent = event;
 
-    const entry = document.createElement("p");
-    entry.textContent = "#" + eventCount + " - " + event;
+      const entry = document.createElement("p");
+      entry.textContent = "#" + eventCount + " - " + event;
 
-    document.getElementById("ai-event-log")
+      document.getElementById("ai-event-log")
       .prepend(entry);
-  }
+    }
 
-  document.getElementById("ai-launch")
+    document.getElementById("ai-launch")
     .addEventListener("click", generateEvent);
 
-  document.getElementById("ai-clear")
+    document.getElementById("ai-clear")
     .addEventListener("click", function () {
       eventCount = 0;
 
       document.getElementById("ai-event-log")
-        .textContent = "Log cleared.";
+      .textContent = "Log cleared.";
 
       document.getElementById("ai-event-output")
-        .textContent = "Awaiting instructions...";
+      .textContent = "Awaiting instructions...";
     });
 
-  // BONUS: An isolated terminal inside an iframe
-  const terminal = document.createElement("section");
-  terminal.className = "ai-takeover";
+    // BONUS: An isolated terminal inside an iframe
+    const terminal = document.createElement("section");
+    terminal.className = "ai-takeover";
 
-  terminal.innerHTML = `
-        <h2>ISOLATED TERMINAL</h2>
-        <iframe
-            title="Random webpage terminal"
-            sandbox=""
-            srcdoc="
-                <body style='background:#090909;color:#00ff88;font-family:monospace;padding:15px'>
-                <h3>WEBPAGE TERMINAL v0.1</h3>
-                <p>System operational.</p>
-                <p>Awaiting absolutely nothing.</p>
-                <p>01100001 01101001</p>
-                </body>
+    terminal.innerHTML = `
+    <h2>ISOLATED TERMINAL</h2>
+    <iframe
+      title="Random webpage terminal"
+      sandbox=""
+      srcdoc="
+      <body style='background:#090909;color:#00ff88;font-family:monospace;padding:15px'>
+        <h3>WEBPAGE TERMINAL v0.1</h3>
+        <p>System operational.</p>
+          <p>Awaiting absolutely nothing.</p>
+            <p>01100001 01101001</p>
+            </body>
             ">
-        </iframe>
-    `;
+          </iframe>
+          `;
 
-  middle.appendChild(terminal);
-})();
+          middle.appendChild(terminal);
+        })();
