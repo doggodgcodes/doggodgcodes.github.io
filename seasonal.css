@@ -1,10 +1,12 @@
-.winter { position: relative; }
+.winter {
+  position: relative;
+}
 
 .winter::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom right, rgba(0, 0, 50, 0.5), transparent);
+  background: linear-gradient(to bottom right, rgba(0, 0, 100, 0.5), transparent);
   pointer-events: none;
   z-index: 1;
 }
