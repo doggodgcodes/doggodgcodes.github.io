@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V290 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V291 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -577,7 +577,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V290 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V291 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1330,6 +1330,12 @@
               console.log("NEOCORE WEIGHT COMPILATION COMPLETE! BRAIN ACTIVATED.");
             }
 
+const originalStyle = document.getElementById("css").innerText;
+
+          function restoreStyle() {
+            document.getElementById("css").innerText = originalStyle;
+          }
+          
             // Call it right after you make your instance!
             // trainDogebotBrain(NeuralBrain);
             // 🩸 Seed data matches dogebot's malicious, interface-hating, server-bound character script
@@ -2316,6 +2322,10 @@
                 }
                 if (lower.includes("gamer")) {
                   return "Well, if you're a gamer, what is your favorite game?";
+                }
+                if (lower.includes("restore")) {
+                  restoreStyle();
+                  return "what";
                 }
                 if (lower.includes("abolish")) {
                   stupidUI();
