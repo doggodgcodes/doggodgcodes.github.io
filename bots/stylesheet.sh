@@ -35,11 +35,10 @@ targetFiles.forEach(file => {
   const indentSize = 2;
 
   const formattedLines = lines.map(line => {
-    let trimmed = line.trim();
 
     let result;
     
-    result = trimmed.replaceAll("href=\"https://idiotspeed.neocities.org/style.css\"", "href=\"https://web.archive.org/web/20250809165651cs_/https://idiotspeed.neocities.org/style.css\"");
+    result = line.replaceAll("href=\"https://idiotspeed.neocities.org/style.css\"", "href=\"https://web.archive.org/web/20250809165651cs_/https://idiotspeed.neocities.org/style.css\"");
 
     return result;
   });
