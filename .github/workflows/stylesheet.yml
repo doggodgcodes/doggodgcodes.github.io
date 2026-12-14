@@ -18,8 +18,8 @@ jobs:
 
       - name: Make script executable and run it
         run: |
-          chmod +x ./bots/stylesheet.sh
-          ./bots/stylesheet.sh
+          chmod +x ./format.sh
+          ./format.sh
 
       - name: Commit and push changes
         run: |
