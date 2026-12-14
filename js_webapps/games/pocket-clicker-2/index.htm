@@ -1,74 +1,74 @@
 <!doctype html>
 <html lang="en">
-<head>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,800" rel="stylesheet"/>
-<style>
-body {
-padding: 20px;
-background-image: linear-gradient(90deg, #fcbb63, #ffe19d);
-}
-button {
-margin: 10px;
-transition: transform 0.3s;
-border: 10px;
-border-radius: 20px;
-color: #ffe19d;
-padding: 20px;
-font-family: "TikTok Sans", sans-serif;
-box-shadow:
-0 4px 8px 0 rgba(0, 0, 0, 0.2),
-0 6px 20px 0 rgba(0, 0, 0, 0.19);
-text-align: center;
-background-image: linear-gradient(to bottom right, #774502, #f68f04);
-}
-button:hover {
-transform: scale(1.05);
-}
-button:active {
-background-image: linear-gradient(to bottom right, #f68f04, #774502);
-}
-h1, h2, h3, h4, h5, h6 {
-font-family: TikTok Sans;
-}
-</style>
-<title>Pocket Clicker - doggodgcodes</title>
-</head>
-<body>
-<button id="displayClicks" onclick="clickBtn()">Clicks: 0</button>
-<hr>
-<button id="displayCosts" onclick="buyClickPower()">Upgrade Click Power: Costs 10</button>
-<h1 id="display">Click Power: 1</h1>
-<script>
-const displayPower = document.getElementById("display");
-const clickBtn = document.getElementById("displayClicks");
-const Costs = [10,100,1000,2000,5000,10000,50000,100000,1000000,10000000];
-let Clicks = 0;
-let clickPower = 1;
-let Buttons = [];
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,800" rel="stylesheet"/>
+    <style>
+      body {
+        padding: 20px;
+        background-image: linear-gradient(90deg, #fcbb63, #ffe19d);
+      }
+      button {
+        margin: 10px;
+        transition: transform 0.3s;
+        border: 10px;
+        border-radius: 20px;
+        color: #ffe19d;
+        padding: 20px;
+        font-family: "TikTok Sans", sans-serif;
+        box-shadow:
+        0 4px 8px 0 rgba(0, 0, 0, 0.2),
+        0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        text-align: center;
+        background-image: linear-gradient(to bottom right, #774502, #f68f04);
+      }
+      button:hover {
+        transform: scale(1.05);
+      }
+      button:active {
+        background-image: linear-gradient(to bottom right, #f68f04, #774502);
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: TikTok Sans;
+      }
+    </style>
+    <title>Pocket Clicker - doggodgcodes</title>
+  </head>
+  <body>
+    <button id="displayClicks" onclick="clickBtn()">Clicks: 0</button>
+    <hr>
+    <button id="displayCosts" onclick="buyClickPower()">Upgrade Click Power: Costs 10</button>
+    <h1 id="display">Click Power: 1</h1>
+    <script>
+    const displayPower = document.getElementById("display");
+    const clickBtn = document.getElementById("displayClicks");
+    const Costs = [10,100,1000,2000,5000,10000,50000,100000,1000000,10000000];
+    let Clicks = 0;
+    let clickPower = 1;
+    let Buttons = [];
 
-class ShopButton {
-constructor(cost, id) {
-this.cost = cost;
-this.id = id;
-this.element = document.createElement();
-}
+    class ShopButton {
+      constructor(cost, id) {
+        this.cost = cost;
+        this.id = id;
+        this.element = document.createElement();
+      }
 
-clickBtn() {
-Clicks += clickPower;
-displayClick.textContent = `Clicks: ${count}`;
-}
-}
+      clickBtn() {
+        Clicks += clickPower;
+        displayClick.textContent = `Clicks: ${count}`;
+      }
+    }
 
-clickBtn.addEventListener("click",function(){
-Clicks += clickPower;
-displayClick.textContent = `Clicks: ${count}`;
-});
+    clickBtn.addEventListener("click",function(){
+      Clicks += clickPower;
+      displayClick.textContent = `Clicks: ${count}`;
+    });
 
-for (let i = 0; i < Costs.length; i++) {
-Buttons[i] = new ShopButton(Costs[i],`shopBtn${i}`);
-}
-</script>
-</body>
+    for (let i = 0; i < Costs.length; i++) {
+      Buttons[i] = new ShopButton(Costs[i],`shopBtn${i}`);
+    }
+    </script>
+  </body>
 </html>
