@@ -16,7 +16,7 @@ function getFiles(dir) {
       if (!file.includes("node_modules") && !file.includes(".git")) {
         results = results.concat(getFiles(file));
       }
-    } else if (file.endsWith(".html") || file.endsWith(".htm") || file.endsWith(".xhtml") || file.endsWith(".xht")) {
+    } else if (file.endsWith(".html") || file.endsWith(".htm") || file.endsWith(".xhtml") || file.endsWith(".xht") || file.endsWith(".shtml")) {
       if (stat.size < 50 * 1024 * 1024) {
         results.push(file);
       }
@@ -39,7 +39,7 @@ targetFiles.forEach(file => {
 
     let result;
     
-    result = trimmed.replaceAll("href=\"https://idiotspeed.neocities.org/style.css\", "href=\"https://web.archive.org/web/20250809165651cs_/https://idiotspeed.neocities.org/style.css\"");
+    result = trimmed.replaceAll("href=\"https://idiotspeed.neocities.org/style.css\"", "href=\"https://web.archive.org/web/20250809165651cs_/https://idiotspeed.neocities.org/style.css\"");
 
     return result;
   });
