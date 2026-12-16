@@ -4,7 +4,7 @@
 
 .winter::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: linear-gradient(to bottom right, rgba(0, 0, 100, 0.5), transparent);
   pointer-events: none;
