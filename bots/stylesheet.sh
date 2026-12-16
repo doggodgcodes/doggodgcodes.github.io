@@ -31,9 +31,6 @@ targetFiles.forEach(file => {
   const content = fs.readFileSync(file, "utf-8");
   const lines = content.split("\n");
 
-  let indentLevel = 0;
-  const indentSize = 2;
-
   const formattedLines = lines.map(line => {
 
     let result;
