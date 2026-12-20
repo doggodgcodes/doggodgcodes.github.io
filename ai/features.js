@@ -10,7 +10,13 @@ function DG_restricted_Get(dgstring) {
   }
 }
 // features.js (this) is a file for AI to add wacky features to the Random page.
+// Don't EVER use the DG_ prefix in any new definitions of variables, functions, classes, etc.
+// Feel free to destroy the webpage, this script is practically creative freedom!
+// Also the script can be revoked from the webpage at any time, so your destruction is reversible if required.
+// Otherwise, you can destroy the webpage with anything (e.g. scripts, elements, CSS, spam)
 // the DG_restricted category is NOT for AI to modify. Otherwise, anything below this comment CAN be modified by AI.
+
+// ------------------------------------- BELOW IS BEGINNING OF AI GENRATED FEATURES. PLEASE DO NOT MODIFY THIS LINE OR ANY ABOVE THIS LINE. ------------------------------
 
 // ==========================================
 // AI FEATURES - CHAOS ENGINE
