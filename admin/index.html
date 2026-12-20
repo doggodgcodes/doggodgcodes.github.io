@@ -1,13 +1,33 @@
 <!doctype html>
 <html>
   <head>
-    <title>403 Forbidden</title>
+    <title>Admin panel</title>
   </head>
   <body>
-    <h1>403 Forbidden</h1>
+    <div id="panel">
+      <input type="password" id="password" placeholder="Password">
+      <button id="login">Login</button>
+    </div>
     <script>
-    localStorage.setItem("banned", 1); // Set
-    window.location.href = "/rickroll"
+      const input = document.getElementById("password");
+      const button = document.getElementById("login");
+      const panel = document.getElementById("panel");
+      const initialPanelHTML = panel.innerHTML;
+
+      button.addEventListener("click", function(){
+        if (input.value === "1234") {
+          panel.innerHTML = `
+          <thead>
+            <tr>
+              <th>doggodgcodes.github.io</th>
+              <th>Access: none</th>
+            </tr>
+          </thead>
+          `;
+        } else {
+          panel.innerHTML = initialPanelHTML + "<hr><h4 style=\"color: red\">Access denied!</h4>";
+        }
+      });
     </script>
   </body>
 </html>
