@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V291 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V292 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -57,12 +57,7 @@
         /*
         background-image: url("https://frutigeraeroarchive.org/images/wallpapers/asadal_stock/asadal_stock_114.jpg");
         */
-        background-image:
-        linear-gradient(
-        rgba(170,220,255,0.35),
-        rgba(220,214,255,0.35)
-        ),
-        url("https://frutigeraeroarchive.org/images/wallpapers/asadal_stock/asadal_stock_114.jpg");
+        background-image: linear-gradient(rgba(170,220,255,0.35),rgba(220,214,255,0.35)), url("https://frutigeraeroarchive.org/images/wallpapers/asadal_stock/asadal_stock_114.jpg");
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -156,12 +151,7 @@
 
         border-radius: 26px;
 
-        background:
-        linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.35),
-        transparent
-        );
+        background: linear-gradient(to bottom,rgba(255,255,255,0.35),transparent);
       }
 
       #chat::after {
@@ -229,12 +219,7 @@
 
         border-radius: inherit;
 
-        background:
-        linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.22),
-        transparent
-        );
+        background: linear-gradient(to bottom,rgba(255,255,255,0.22),transparent);
       }
 
       /* USER (slightly more depth than flat version) */
@@ -244,12 +229,7 @@
 
         color: #173a5c;
 
-        background:
-        linear-gradient(
-        145deg,
-        #f2f9ff,
-        #dcebff
-        );
+        background: linear-gradient(145deg,#f2f9ff,#dcebff);
 
         border-right: 5px solid #4aa3ff;
 
@@ -265,12 +245,7 @@
 
         color: #1f4b2f;
 
-        background:
-        linear-gradient(
-        145deg,
-        #f0fbf2,
-        #dbf3df
-        );
+        background: linear-gradient(145deg,#f0fbf2,#dbf3df);
 
         border-left: 5px solid #3dbb73;
 
@@ -294,12 +269,7 @@
 
         border: 1px solid rgba(0,0,0,0.08);
 
-        background:
-        linear-gradient(
-        to bottom,
-        #ffffff,
-        #f3f7ff
-        );
+        background: linear-gradient(to bottom,#ffffff,#f3f7ff);
 
         box-shadow:
         inset 0 2px 4px rgba(0,0,0,0.05),
@@ -459,11 +429,7 @@
         width: 140%;
         height: 80%;
 
-        background: linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.55),
-        rgba(255,255,255,0.05)
-        );
+        background: linear-gradient(to bottom,rgba(255,255,255,0.55),rgba(255,255,255,0.05));
 
         transform: rotate(-10deg);
 
@@ -577,7 +543,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V291 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V292 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -600,6 +566,7 @@
         const newsName = "PROBABLY NOT ACCURATE NEWS FROM THE ICOSAHEDRON: ";
         const placeholders = ["Ask dogebot a question...", "Ask dogebot to do basic arithmetic..."];
 
+          // v292: coding style shouldn't usually use arguments and methods split over multiple lines unless the line has too many characters in it
         // --- 🧠 INTERNAL MALICIOUS DYNAMIC NEURAL CORE ENGINE ---
         // not malicious
         // =========================================================================
@@ -709,7 +676,7 @@
               return this.leakyRelu(preAct);
               case "sigmoid":
               default:
-              return this.sigmoid(preAct);
+              return this.leakyRelu(preAct);
             }
           }
 
@@ -723,20 +690,29 @@
               case "sigmoid":
               default:
               // sigmoid derivative can be computed from the activated output
-              return this.sigmoidDerivFromActivated(activated);
+              return this.leakyReluDerivFromPreAct(activated);
             }
           }
           tanhDeriv(y) { return 1 - y * y; }
 
           updateEmotion(text) {
             const t = text.toLowerCase();
-            for (let k in this.emotion) this.emotion[k] *= this.emotionDecay;
-            if (t.includes("lol") || t.includes("haha") || t.includes("funny")) this.emotion.happy += 0.6;
-            if (t.includes("confused") || t.includes("what") || t.includes("huh")) this.emotion.confused += 0.6;
-            if (t.includes("angry") || t.includes("mad")) this.emotion.angry += 0.7;
-            if (t.includes("!") || t.includes("wow") || t.includes("omg")) this.emotion.excited += 0.5;
+            for (let k in this.emotion) this.emotion[k] *= this.emotionDecay {
+            if (t.includes("lol") || t.includes("haha") || t.includes("funny")) { 
+              this.emotion.happy += 0.6;
+            }
+            if (t.includes("confused") || t.includes("what") || t.includes("huh")) {
+              this.emotion.confused += 0.6;
+            }
+            if (t.includes("angry") || t.includes("mad")) {
+              this.emotion.angry += 0.7;
+            }
+            if (t.includes("!") || t.includes("wow") || t.includes("omg")) {
+              this.emotion.excited += 0.5;
+            }
             const sum = this.emotion.happy + this.emotion.confused + this.emotion.angry + this.emotion.excited;
             this.emotion.neutral = Math.max(0, 1 - sum);
+            }
           }
 
           registerWord(word) {
@@ -748,9 +724,9 @@
               this.embeddings.shift();
             }
 
-            const idx = this.vocab.length;
+            const I = this.vocab.length;
             this.vocab.push(word);
-            this.vocabMap.set(word, idx);
+            this.vocabMap.set(word, I);
 
             const vec = new Float32Array(this.dim);
             for (let i = 0; i < this.dim; i++) {
@@ -758,7 +734,7 @@
             }
 
             this.embeddings.push(vec);
-            return idx;
+            return I;
           }
 
           dot(a, b) {
@@ -848,11 +824,7 @@
           // 📉 BACKPROPAGATION TRAINING MATRIX LOOP
           // =========================================================================
           trainSentence(text) {
-            const tokens = text
-            .toLowerCase()
-            .replace(/\./g, "")
-            .split(/\s+/)
-            .filter(Boolean);
+            const tokens = text.toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);
 
             if (tokens.length < 2) return;
 
@@ -1047,11 +1019,7 @@
 
                 this.updateEmotion(seed);
 
-                const tokens = seed
-                .toLowerCase()
-                .replace(/[^\w\s]/g, "")
-                .split(/\s+/)
-                .filter(Boolean);
+                const tokens = seed.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
 
                 let currIdx = this.vocabMap.get(tokens[tokens.length - 1]) ??
                 this.vocabMap.get(tokens[0]) ??
@@ -1688,7 +1656,9 @@
               "Dogebot tries to find out how to bake a cake.",
               "This chatbot hasnt been updated in a month lol",
               "Dogebot doesnt care",
-              "this codebase is ugly"
+              "this codebase is ugly",
+              "Dogebot starts getting holiday updates.",
+              "Dogebot still waits for v353."
             ]
             // chatgpt and gemini made some of the news (not that all of it is true news)
             const newsDisplay = document.getElementById("news-thingy");
@@ -1895,9 +1865,8 @@
               ];
 
               // chatgpt time function
-              const hour = new Date().getHours();
-
               function getTimePeriod() {
+                const hour = new Date().getHours();
                 if (hour >= 6 && hour < 12) {
                   return "MORNING";
                 } else if (hour >= 12 && hour < 18) {
@@ -2000,24 +1969,11 @@
               );
 
               function encodeMorse(text) {
-                return text
-                .toUpperCase()
-                .split("")
-                .map(ch => _morseAlpha[ch] || ch)
-                .join(" ");
+                return text.toUpperCase().split("").map(ch => _morseAlpha[ch] || ch).join(" ");
               }
 
               function decodeMorse(morse) {
-                return morse
-                .trim()
-                .split(" / ") // words
-                .map(
-                word => word
-                .trim()
-                .split(" ")
-                .map(code => _morseAlphaRev[code] || '?')
-                .join("")
-                ).join(" ");
+                return morse.trim().split(" / ").map(word => word.trim().split(" ").map(code => _morseAlphaRev[code] || '?').join("")).join(" ");
               }
               // --- End Morse code module ---
 
@@ -2269,6 +2225,7 @@
                 }
                 return String.fromCharCode(value);
               }
+          // i wrote this
 
               function getReply(text) {
                 const lower = text.trim().toLowerCase();
@@ -2299,6 +2256,7 @@
                 // 🐕 DOGEBOT v102 REFORMED SENTIMENT & INTENT RECOGNITION MATRIX 🐕
                 // Modified with peak optimism and total kindness architecture for doggodgcodes!
                 // =========================================================================
+                if (Math.random() >= 0.9) { // Math.random()
                 if (lower.includes("shut up")) {
                   return "AHAHAHHAHAHAHAHAHAHAHAHHAHAHAHAHAHAHHAHAHAHAHAHAAHAHHA I DONT CARE HAHAHAHAHAHAHAHAHAHHAAHHAHAHAHAHAHAHAHAHAHAHAHAHA GRRRRRRR";
                 }
@@ -2781,6 +2739,7 @@
                   // return "AND THE STUPID IS THE";
                   return "I can't comprehend why you are laughing.";
                 }
+                } // Math.random();
                 // Morse code hook
 
                 // Math first (classic phrase)
@@ -2943,7 +2902,7 @@
 
                 // Message 3: 300ms after that
                 setTimeout(() => {
-                  addAiMessage("ai", aiName, ` I am a better alternative to the evil AI that came before me! Still a work in progress, trying to pave way for better phrasing. Version 353 is the version I'm waiting for.`);
+                  addAiMessage("ai", aiName, ` I wonder when v353 will happen.`);
                 }, 400);
 
                 // Message 4: Final kick-off
