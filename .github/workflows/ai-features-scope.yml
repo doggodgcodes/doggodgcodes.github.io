@@ -1,0 +1,44 @@
+name: AI feature PR scope
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  allowed-files:
+    if: startsWith(github.head_ref, 'ai-features-chaos/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify changed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          files_json="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files")"
+          printf '%s\n' "$files_json" | jq -e '
+            flatten as $files
+            | ($files | length) > 0
+              and all($files[]; .filename == "ai/features.js"
+                and ((.previous_filename // "ai/features.js") == "ai/features.js"))
+          ' >/dev/null || {
+            echo "AI feature proposals may change only ai/features.js."
+            exit 1
+          }
+      - name: Verify AI commit message prefix
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          commits_json="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/commits")"
+          printf '%s\n' "$commits_json" | jq -e '
+            flatten as $commits
+            | ($commits | length) > 0
+              and all($commits[]; (.commit.message | split("\n")[0]) | startswith("{AI_GEN}"))
+          ' >/dev/null || {
+            echo "Every AI feature proposal commit must start with {AI_GEN}."
+            exit 1
+          }
