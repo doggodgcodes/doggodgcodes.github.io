@@ -11,9 +11,18 @@ jobs:
   format:
     runs-on: ubuntu-latest
     steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.APP_CLIENT }}
+          private-key: ${{ secrets.APP_KEY }}
+          permission-contents: write
+
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
         with:
+          token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 2
 
       - name: Make script executable and run it
