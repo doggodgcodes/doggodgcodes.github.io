@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V296 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V297 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -543,7 +543,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V296 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V297 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -552,7 +552,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 15 BY GEMINI & CHATGPT:</span>
+        <span>NEOCORE 16 BY GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -611,7 +611,7 @@
             this.W_hidden_to_output = [];
             this.biasOutput = new Float32Array(dim);
             this.learningRate = 0.05;
-            this.activationName = "leaky-relu";
+            this.activationName = "relu";
 
             for (let i = 0; i < dim; i++) {
               const row = new Float32Array(dim);
@@ -945,8 +945,7 @@
               for (let steps = 0; steps < 6; steps++) {
                 this.trainSentence(userText);
                 if (datasetArray && datasetArray.length > 0) {
-                  const randomLore = datasetArray[Math.floor(Math.random() * datasetArray.length)];
-                  this.trainSentence(randomLore);
+                  this.trainSentence(datasetArray[Math.floor(Math.random() * datasetArray.length)]);
                 }
               }
               resolve(true);
@@ -959,15 +958,13 @@
               if (typeof requestIdleCallback !== "undefined") {
                 requestIdleCallback((deadline) => {
                   if (deadline.timeRemaining() > 5) {
-                    const pick = datasetArray[Math.floor(Math.random() * datasetArray.length)];
-                    this.trainSentence(pick);
+                    this.trainSentence(datasetArray[Math.floor(Math.random() * datasetArray.length)]);
                   }
                   setTimeout(loop, 15000);
                 });
               } else {
                 setTimeout(() => {
-                  const pick = datasetArray[Math.floor(Math.random() * datasetArray.length)];
-                  this.trainSentence(pick);
+                  this.trainSentence(datasetArray[Math.floor(Math.random() * datasetArray.length)]);
                   loop();
                 }, 15000);
               }
@@ -976,9 +973,13 @@
           }
 
           getFuzzyCadenceMetric(wordA, wordB) {
-            if (!wordA || !wordB) return 0;
+            if (!wordA || !wordB) {
+              return 0;
+            }
             const lenDist = Math.abs(wordA.length - wordB.length);
-            if (lenDist > 2) return 0;
+            if (lenDist > 2) {
+              return 0;
+            }
 
             let matches = 0;
             const minLen = Math.min(wordA.length, wordB.length);
@@ -994,8 +995,12 @@
             let out = [];
             for (let i = 0; i < words.length; i++) {
               let w = words[i];
-              if (!w) continue;
-              if (i === 0 || out[out.length - 1]?.endsWith(".")) w = w.charAt(0).toUpperCase() + w.slice(1);
+              if (!w) {
+                continue;
+              }
+              if (i === 0 || out[out.length - 1]?.endsWith(".")) { 
+                w = w.charAt(0).toUpperCase() + w.slice(1);
+              }
               const r = Math.random();
               if (i < words.length - 1) {
                 if (r < 0.08) w += ",";
@@ -1009,7 +1014,9 @@
               // if (Math.random() > 0.7) {
                 //   out.push(" xd");
                 // }
-                if (out.length > 0 && !/[.!?]$/.test(out[out.length - 1])) out[out.length - 1] += ".";
+                if (out.length > 0 && !/[.!?]$/.test(out[out.length - 1])) {
+                  out[out.length - 1] += ".";
+                }
                 return out.join(" ");
               }
 
@@ -1024,9 +1031,7 @@
 
                 const tokens = seed.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
 
-                let currIdx = this.vocabMap.get(tokens[tokens.length - 1]) ??
-                this.vocabMap.get(tokens[0]) ??
-                Math.floor(Math.random() * this.vocab.length);
+                let currIdx = this.vocabMap.get(tokens[tokens.length - 1]) ?? this.vocabMap.get(tokens[0]) ?? Math.floor(Math.random() * this.vocab.length);
 
                 const used = new Map();
                 const out = [this.vocab[currIdx]];
@@ -1062,7 +1067,9 @@
 
                   const scores = [];
                   for (let j = 0; j < this.embeddings.length; j++) {
-                    if (j === currIdx) continue;
+                    if (j === currIdx) {
+                      continue;
+                    }
 
                     let score = this.dot(outputFeatures, this.embeddings[j]);
 
@@ -1079,8 +1086,12 @@
 
                     const targetWord = this.vocab[j];
 
-                    if (i === 0 && this.startTokens.has(targetWord)) score += 0.35;
-                    if (i > maxTokens - 3 && this.endTokens.has(targetWord)) score += 0.25;
+                    if (i === 0 && this.startTokens.has(targetWord)) { 
+                      score += 0.35;
+                    }
+                    if (i > maxTokens - 3 && this.endTokens.has(targetWord)) {
+                      score += 0.25;
+                    }
 
                     let nGramFound = false;
 
@@ -1200,7 +1211,9 @@
                   this.updateContext(nextVec);
                   this.updateHumor(nextVec);
 
-                  if (Math.random() < 0.05) break;
+                  if (Math.random() < 0.05) {
+                    break;
+                  }
                 }
 
                 return this.formatText(out.join(" "));
