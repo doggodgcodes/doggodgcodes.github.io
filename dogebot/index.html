@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V299 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V300 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -20,16 +20,11 @@
       ========================================================= */
       /* DOGEBOT v191 CSS Updates */
       /* v193 CSS updates */
-      /* =========================================
-      GLOBAL
-      ========================================= */
-
       *,
       *::before,
       *::after {
         box-sizing: border-box;
       }
-
       body {
         margin: 0;
         padding: 20px;
@@ -64,7 +59,6 @@
 
         /* animation: flowBackground 20s ease infinite; */
       }
-
       /* thanks to chatgpt and minechicken for the news banner */
       #news-thingy {
         background: rgba(255,255,255,0.35);
@@ -92,10 +86,6 @@
         0 8px 20px rgba(0,100,200,0.18),
         inset 0 1px 2px rgba(255,255,255,0.8);
       }
-      /* =========================================
-      CHAT PANEL (light glass, not heavy blur)
-      ========================================= */
-
       #chat {
         position: relative;
 
@@ -133,9 +123,7 @@
 
         /* animation: floatPanel 7s ease-in-out infinite; */
       }
-
       /* subtle top gloss (not overpowering) */
-
       #chat::before {
         content: "";
 
@@ -153,7 +141,6 @@
 
         background: linear-gradient(to bottom,rgba(255,255,255,0.35),transparent);
       }
-
       #chat::after {
         content: "";
 
@@ -169,11 +156,6 @@
 
         opacity: 0.8;
       }
-
-      /* =========================================
-      MESSAGES (balanced depth)
-      ========================================= */
-
       .message {
         position: relative;
 
@@ -193,7 +175,6 @@
         /* Good practice: keep it invisible before the animation starts */
         opacity: 0;
       }
-
       /* soft hover lift */
       .message:hover {
         transform: translateY(-2px);
@@ -201,9 +182,7 @@
         box-shadow:
         0 6px 16px rgba(0,0,0,0.10);
       }
-
       /* subtle gloss highlight (kept, but light) */
-
       .message::before {
         content: "";
 
@@ -221,9 +200,7 @@
 
         background: linear-gradient(to bottom,rgba(255,255,255,0.22),transparent);
       }
-
       /* USER (slightly more depth than flat version) */
-
       .user {
         text-align: right;
 
@@ -237,9 +214,7 @@
         0 3px 10px rgba(0,0,0,0.06),
         inset 0 1px 2px rgba(255,255,255,0.6);
       }
-
       /* AI (balanced green, not neon, not flat) */
-
       .ai, .ai-message {
         text-align: left;
 
@@ -253,11 +228,6 @@
         0 3px 10px rgba(0,0,0,0.06),
         inset 0 1px 2px rgba(255,255,255,0.6);
       }
-
-      /* =========================================
-      INPUT (slightly glossy again)
-      ========================================= */
-
       input {
         width: 650px;
 
@@ -277,7 +247,6 @@
 
         transition: 0.2s ease;
       }
-
       input:focus {
         border-color: #4aa3ff;
 
@@ -285,11 +254,6 @@
         0 0 12px rgba(0,160,255,0.20),
         inset 0 2px 4px rgba(255,255,255,0.8);
       }
-
-      /* =========================================
-      BUTTONS (gloss returns but controlled)
-      ========================================= */
-
       button {
         position: relative;
 
@@ -305,12 +269,7 @@
 
         color: white;
 
-        background:
-        linear-gradient(
-        to bottom,
-        #4fbfff,
-        #2f7fff
-        );
+        background: linear-gradient(to bottom,#4fbfff,#2f7fff);
 
         box-shadow:
         0 7px 18px rgba(0,0,0,0.15),
@@ -320,9 +279,7 @@
         transform 0.15s ease,
         box-shadow 0.2s ease;
       }
-
       /* glossy highlight (this is the “missed” part you wanted back) */
-
       button::before {
         content: "";
 
@@ -336,14 +293,8 @@
 
         border-radius: 14px;
 
-        background:
-        linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.45),
-        transparent
-        );
+        background: linear-gradient(to bottom,rgba(255,255,255,0.45),transparent);
       }
-
       button:hover {
         transform: translateY(-2px);
 
@@ -351,15 +302,9 @@
         0 10px 22px rgba(0,0,0,0.18),
         inset 0 2px 0 rgba(255,255,255,0.6);
       }
-
       button:active {
         transform: translateY(1px);
       }
-
-      /* =========================================
-      TITLE (light glow returns slightly)
-      ========================================= */
-
       h1 {
         font-size: 42px;
         font-style: normal;
@@ -370,11 +315,6 @@
         0 1px 0 rgba(255,255,255,0.7),
         0 6px 12px rgba(0,120,255,0.18);
       }
-
-      /* =========================================
-      TOGGLE (unchanged stable version)
-      ========================================= */
-
       .toggle-container {
         display: flex;
         justify-content: center;
@@ -386,20 +326,17 @@
         font-weight: 600;
         color: #245aa6;
       }
-
       .switch {
         position: relative;
         width: 54px;
         height: 30px;
         display: inline-block;
       }
-
       .switch input {
         opacity: 0;
         width: 0;
         height: 0;
       }
-
       .slider {
         position: absolute;
         inset: 0;
@@ -417,7 +354,6 @@
 
         transition: background 0.25s ease;
       }
-
       /* glossy sweep layer */
       .slider::after {
         content: "";
@@ -437,7 +373,6 @@
 
         border-radius: 50px;
       }
-
       /* knob stays simple (don’t over-gloss this) */
       .slider::before {
         content: "";
@@ -460,25 +395,17 @@
 
         transition: transform 0.25s ease;
       }
-
       /* active state */
       input:checked + .slider {
         background: linear-gradient(135deg, #3dbb73, #2f7fff);
       }
-
       input:checked + .slider::before {
         transform: translateX(24px);
       }
-
-      /* =========================================
-      KEYFRAMES
-      ========================================= */
-
       @keyframes flowBackground {
         0% { background-position: 0% 50%; }
         100% { background-position: 100% 50%; }
       }
-
       @keyframes floatPanel {
         0%,100% { transform: translateY(0); }
         50% { transform: translateY(-2px); }
@@ -505,45 +432,45 @@
         }
       }
       /* ===== Scrollbar Styling (All Major Browsers) ===== */
-
       /* Firefox */
       * {
         scrollbar-width: thin;
         scrollbar-color: #888 #f1f1f1;
       }
-
       /* Chrome, Edge, Safari */
       *::-webkit-scrollbar {
         width: 10px;
         height: 10px;
       }
-
       *::-webkit-scrollbar-track {
         background: #f1f1f1;
         border-radius: 999px;
       }
-
       *::-webkit-scrollbar-thumb {
         background: #888;
         border-radius: 999px;
         border: 2px solid transparent;
         background-clip: content-box;
       }
-
       *::-webkit-scrollbar-thumb:hover {
         background: #555;
       }
-
       /* Optional: Corner where horizontal + vertical scrollbars meet */
       *::-webkit-scrollbar-corner {
         background: transparent;
+      }
+      .dataset-menu {
+        background-color: darkgrey;
+        border-radius: 20px;
+        padding: 10px;
+        margin: 10px;
       }
     </style>
   </head>
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V299 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V300 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -560,14 +487,22 @@
           <span id="neuralStatus" style="color: #ff2222;">ACTIVE</span>
         </div>
 
+  <div class="dataset-menu">
+    <h1>Datasets</h1>
+    <hr>
+    <div id="dataset-options">
+    </div>
+  </div>
+
         <!-- <script src="https://doggodgcodes.github.io/js-linker/trail.js"></script> -->
         <script>
         const aiName = "dogebot";
         const newsName = "PROBABLY NOT ACCURATE NEWS FROM THE ICOSAHEDRON: ";
         const placeholders = ["Ask dogebot a question...", "Ask dogebot to do basic arithmetic..."];
+        const datasets_id = []; // for each individual panel for configuring dogebot datasets
 
           // v292: coding style shouldn't usually use arguments and methods split over multiple lines unless the line has too many characters in it
-        // --- 🧠 INTERNAL MALICIOUS DYNAMIC NEURAL CORE ENGINE ---
+        // --- 🧠 INTERNAL DYNAMIC NEURAL CORE ENGINE ---
         // not malicious
         // =========================================================================
         // 🧠 NEOCORE v2.0 - SELF-CONTAINED BACKPROPAGATION NEURAL NETWORK
