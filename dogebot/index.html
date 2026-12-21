@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V292 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V293 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -543,7 +543,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V292 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V293 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -697,7 +697,9 @@
 
           updateEmotion(text) {
             const t = text.toLowerCase();
-            for (let k in this.emotion) this.emotion[k] *= this.emotionDecay {
+            for (let k in this.emotion) { 
+              this.emotion[k] *= this.emotionDecay;
+            }
             if (t.includes("lol") || t.includes("haha") || t.includes("funny")) { 
               this.emotion.happy += 0.6;
             }
