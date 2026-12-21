@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V298 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V299 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -543,7 +543,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V298 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V299 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -552,7 +552,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 16 BY GEMINI & CHATGPT:</span>
+        <span>NEOCORE 17 BY GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -598,7 +598,7 @@
         // was maxVocab - 5000, and dim = 48 (NeoCore 8)
         // then was maxVocab = 4000, and dim = 36
         class NeoCore {
-          constructor(maxVocab = 4000, dim = 28) {
+          constructor(maxVocab = 2000, dim = 28) {
             this.vocab = [];
             this.vocabMap = new Map();
 
@@ -608,7 +608,7 @@
             // Layer parameters
             this.embeddings = [];
             this.biasHidden = new Float32Array(dim);
-            this.W_hidden_to_output = [];
+            this.W_hidden_to_output = []; // weights hidden to output
             this.biasOutput = new Float32Array(dim);
             this.learningRate = 0.05;
             this.activationName = "relu";
@@ -621,15 +621,10 @@
               this.W_hidden_to_output.push(row);
             }
 
-            // Context & Emotion Tracking Systems
+            // momentum and context
             this.momentumVec = null;
             this.momentumDecay = 0.85;
             this.contextVec = new Float32Array(dim);
-            this.humorVec = new Float32Array(dim);
-            this.humorStrength = 0.22;
-            this.emotion = { happy: 0, confused: 0, angry: 0, neutral: 1, excited: 0 };
-            this.emotionDecay = 0.90;
-
             // N-Gram Hierarchy Matrix Layers
             this.bigramMap = new Map();
             this.trigramMap = new Map();
@@ -648,8 +643,7 @@
 
           // helper to switch activation at runtime
           setActivation(name) {
-            const allowed = ["sigmoid", "relu", "leaky-relu"];
-            if (!allowed.includes(name)) {
+            if (!["sigmoid", "relu", "leaky-relu"].includes(name)) {
               console.warn("Unknown activation, keeping existing:", this.activationName);
               return;
             }
@@ -675,6 +669,7 @@
               case "leaky-relu":
               return this.leakyRelu(preAct);
               case "sigmoid":
+              return this.sigmoid(preAct);
               default:
               return this.leakyRelu(preAct);
             }
@@ -688,33 +683,12 @@
               case "leaky-relu":
               return this.leakyReluDerivFromPreAct(preAct);
               case "sigmoid":
+              return this.sigmoidDerivFromActivated(preAct);
               default:
-              // sigmoid derivative can be computed from the activated output
               return this.leakyReluDerivFromPreAct(activated);
             }
           }
           tanhDeriv(y) { return 1 - y * y; }
-
-          updateEmotion(text) {
-            const t = text.toLowerCase();
-            for (let k in this.emotion) { 
-              this.emotion[k] *= this.emotionDecay;
-            }
-            if (t.includes("lol") || t.includes("haha") || t.includes("funny")) { 
-              this.emotion.happy += 0.6;
-            }
-            if (t.includes("confused") || t.includes("what") || t.includes("huh")) {
-              this.emotion.confused += 0.6;
-            }
-            if (t.includes("angry") || t.includes("mad")) {
-              this.emotion.angry += 0.7;
-            }
-            if (t.includes("!") || t.includes("wow") || t.includes("omg")) {
-              this.emotion.excited += 0.5;
-            }
-            const sum = this.emotion.happy + this.emotion.confused + this.emotion.angry + this.emotion.excited;
-            this.emotion.neutral = Math.max(0, 1 - sum);
-          }
 
           registerWord(word) {
             if (this.vocabMap.has(word)) { 
@@ -750,17 +724,15 @@
             for (let i = 0; i < this.dim; i++) this.contextVec[i] = this.contextVec[i] * 0.9 + vec[i] * 0.1;
           }
 
-          updateHumor(vec) {
-            for (let i = 0; i < this.dim; i++) this.humorVec[i] = this.humorVec[i] * 0.92 + vec[i] * 0.08;
-          }
-
           // =========================================================================
           // 🧠 NEOCORE 5 VECTOR CONVERSION & MEMORY RETRIEVAL SYSTEM
           // =========================================================================
           getVector(text) {
             const tokens = text.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
             const vec = new Float32Array(this.dim);
-            if (tokens.length === 0) return vec;
+            if (tokens.length === 0) { 
+              return vec;
+            }
 
             let count = 0;
             for (const token of tokens) {
@@ -1027,8 +999,6 @@
               generateResponse(seed, maxTokens = 15, baseTemperature = 0.5, topK = 8) {
                 if (this.vocab.length === 0) return "MATRIX FEED COMPROMISED.";
 
-                this.updateEmotion(seed);
-
                 const tokens = seed.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
 
                 let currIdx = this.vocabMap.get(tokens[tokens.length - 1]) ?? this.vocabMap.get(tokens[0]) ?? Math.floor(Math.random() * this.vocab.length);
@@ -1075,14 +1045,10 @@
 
                     score += this.dot(this.contextVec, this.embeddings[j]) * 0.50;
                     score += this.dot(this.momentumVec, this.embeddings[j]) * 0.25;
-                    score += this.dot(this.humorVec, this.embeddings[j]) * this.humorStrength;
 
                     if (this.hasPinnedAnchor) {
                       score += this.dot(this.pinnedContextVec, this.embeddings[j]) * 0.40;
                     }
-
-                    const emoBoost = this.emotion.happy * 0.15 + this.emotion.excited * 0.10 - this.emotion.angry * 0.10 - this.emotion.confused * 0.05;
-                    score += emoBoost;
 
                     const targetWord = this.vocab[j];
 
@@ -1209,7 +1175,6 @@
                   }
 
                   this.updateContext(nextVec);
-                  this.updateHumor(nextVec);
 
                   if (Math.random() < 0.05) {
                     break;
