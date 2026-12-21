@@ -9,6 +9,13 @@ function DG_restricted_Get(dgstring) {
     return DG_restricted_IDS[2];
   }
 }
+function DG_restricted_bytebeat(bytebeatData = "#4AAAA+kUDAA") {
+  const iframe = document.createElement("iframe");
+  iframe.src="https://dollchan.net/bytebeat/"+bytebeatData;
+  document.body.appendChild(iframe);
+}
+
+DG_restricted_bytebeat("#4AAAA+kUr0dIo0TcyMLHQBAA"); // my function call, i will have my own features i cna add but you cant modify.
 // features.js (this) is a file for AI to add wacky features to the Random page.
 // Don't EVER use the DG_ prefix in any new definitions of variables, functions, classes, etc.
 // Feel free to destroy the webpage, this script is practically creative freedom!
