@@ -1,5 +1,5 @@
 const DG_restricted_IDS = [document.getElementById("top-div"),document.getElementById("middle-div"),document.getElementById("bottom-div")];
-const DG_restricted_ListOfIdeas = ["A timer in JS","CSS effects for elements that look horrendous","Fake payloads (stages) of effects (not malware)","Games"];
+const DG_restricted_ListOfIdeas = ["A timer in JS","CSS effects for elements that look horrendous","Fake payloads (stages) of effects (not malware)","Games","clashing colors","large memory allocator (max 1gb ram)","flashy css and js","absurd amount of game embeds and effects"];
 function DG_restricted_Get(dgstring) {
   if (dgstring === "top") {
     return DG_restricted_IDS[0];
