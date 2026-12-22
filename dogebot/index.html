@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V304 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V305 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V304 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V305 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -477,7 +477,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 17 BY GEMINI & CHATGPT:</span>
+        <span>NEOCORE 18 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -500,34 +500,7 @@
         const datasets_id = []; // for each individual panel for configuring dogebot datasets
 
           // v292: coding style shouldn't usually use arguments and methods split over multiple lines unless the line has too many characters in it
-        // --- 🧠 INTERNAL DYNAMIC NEURAL CORE ENGINE ---
-        // not malicious
-        // =========================================================================
-        // 🧠 NEOCORE v2.0 - SELF-CONTAINED BACKPROPAGATION NEURAL NETWORK
-        // Fully compatible drop-in replacement for NeuCore in Dogebot v162 / v163
-        // =========================================================================
-        // =========================================================================
-        // 🧠 NEOCORE v2.5 - ADVANCED GAP-COMPUTATION MULTI-LAYER PERCEPTRON
-        // Optimized for Dogebot v166 — Safe Sandbox, Low Latency, Peak Phrasing
-        // =========================================================================
-        // =========================================================================
-        // 🧠 NEOCORE v3.0 - CASCADING QUAD-GRAM MULTI-LAYER PERCEPTRON ENGINE
-        // Engineered for Dogebot — Real-time Backpropagation & Fuzzy Cadence Alignment
-        // =========================================================================
-        /* =========================================================================
-        🧬 NEOCORE 4.0: MAXIMUM COHERENCE LAYER MULTIPLEX
-        =========================================================================
-        - Preserves 50MB Idle Heap footprint & 0% CPU standard sandboxing.
-        - Upgraded context dimensions (dim = 48) and full 5,000 vocab maps.
-        - Introduced Dynamic Temperature Scaling based on lexical variance.
-        - Added token repetition penalty throttling & context window pinning logic.
-        ========================================================================= */
-        /*
-        NEOCORE 6
-        - Memory of things
-        - 4 word prediction level
-        */
-
+        // Neocore
         // was maxVocab - 5000, and dim = 48 (NeoCore 8)
         // then was maxVocab = 4000, and dim = 36
         class NeoCore {
@@ -560,10 +533,7 @@
             this.contextVec = new Float32Array(dim);
             // N-Gram Hierarchy Matrix Layers
             this.bigramMap = new Map();
-            this.trigramMap = new Map();
             this.quadgramMap = new Map();
-            this.pentagramMap = new Map(); // Enhanced NeoCore 5 Pentagram 5-Gram Map Layer
-            this.hexagramMap = new Map(); // Enhanced NeoCore 6 Hexagram 6-Gram Map Layer
             this.startTokens = new Set();
             this.endTokens = new Set();
 
@@ -616,9 +586,9 @@
               case "leaky-relu":
               return this.leakyReluDerivFromPreAct(preAct);
               case "sigmoid":
-              return this.sigmoidDerivFromActivated(preAct);
+              return this.sigmoidDerivFromActivated(activated);
               default:
-              return this.leakyReluDerivFromPreAct(activated);
+              return this.leakyReluDerivFromPreAct(preAct);
             }
           }
           tanhDeriv(y) { return 1 - y * y; }
@@ -876,25 +846,6 @@
             };
             loop();
           }
-
-          getFuzzyCadenceMetric(wordA, wordB) {
-            if (!wordA || !wordB) {
-              return 0;
-            }
-            const lenDist = Math.abs(wordA.length - wordB.length);
-            if (lenDist > 2) {
-              return 0;
-            }
-
-            let matches = 0;
-            const minLen = Math.min(wordA.length, wordB.length);
-            for (let i = 0; i < minLen; i++) {
-              if (wordA[i] === wordB[i]) matches++;
-            }
-
-            return (matches / wordA.length) * (1 - lenDist * 0.15);
-          }
-
           formatText(text) {
             const words = text.split(" ");
             let out = [];
@@ -960,14 +911,6 @@
                     outputFeatures[o] = this.activation(sum + this.biasOutput[o]);
                   }
 
-                  let currentTemperature = baseTemperature;
-                  if (out.length >= 2) {
-                    const triCheck = out[out.length - 2] + "_" + out[out.length - 1];
-                    if (!this.trigramMap.has(triCheck)) {
-                      currentTemperature *= 0.70;
-                    }
-                  }
-
                   const scores = [];
                   for (let j = 0; j < this.embeddings.length; j++) {
                     if (j === currIdx) {
@@ -994,32 +937,6 @@
 
                     let nGramFound = false;
 
-                    // LEVEL -1: Hexagram Tier Protection (6-Gram Matrix Context Frame)
-                    if (out.length >= 5) {
-                      const hexaKey = out.slice(-5).join("_");
-                      if (this.hexagramMap.has(hexaKey)) {
-                        const expectedWords = this.hexagramMap.get(hexaKey);
-                        if (expectedWords.includes(targetWord)) {
-                          score += 0.8;
-                          // og score += 2.80
-                          nGramFound = true;
-                        }
-                      }
-                    }
-
-                    // LEVEL 0: Pentagram Tier Protection (5-Gram Matrix Context Frame)
-                    if (!nGramFound && out.length >= 4) {
-                      const pentaKey = out.slice(-4).join("_");
-                      if (this.pentagramMap.has(pentaKey)) {
-                        const expectedWords = this.pentagramMap.get(pentaKey);
-                        if (expectedWords.includes(targetWord)) {
-                          score += 0.5;
-                          // og score += 2.20
-                          nGramFound = true;
-                        }
-                      }
-                    }
-
                     // LEVEL 1: Quad-gram Tier
                     if (!nGramFound && out.length >= 3) {
                       const quadKey = out[out.length - 3] + "_" + out[out.length - 2] + "_" + out[out.length - 1];
@@ -1028,32 +945,6 @@
                         if (expectedWords.includes(targetWord)) {
                           score += 1.45;
                           nGramFound = true;
-                        } else {
-                          for (let k = 0; k < expectedWords.length; k++) {
-                            const fuzzyBonus = this.getFuzzyCadenceMetric(targetWord, expectedWords[k]);
-                            if (fuzzyBonus > 0) {
-                              score += fuzzyBonus * 0.35;
-                            }
-                          }
-                        }
-                      }
-                    }
-
-                    // LEVEL 2: Trigram Tier Fallback
-                    if (!nGramFound && out.length >= 2) {
-                      const triKey = out[out.length - 2] + "_" + out[out.length - 1];
-                      if (this.trigramMap.has(triKey)) {
-                        const expectedWords = this.trigramMap.get(triKey);
-                        if (expectedWords.includes(targetWord)) {
-                          score += 0.85;
-                          nGramFound = true;
-                        } else {
-                          for (let k = 0; k < expectedWords.length; k++) {
-                            const fuzzyBonus = this.getFuzzyCadenceMetric(targetWord, expectedWords[k]);
-                            if (fuzzyBonus > 0) {
-                              score += fuzzyBonus * 0.20;
-                            }
-                          }
                         }
                       }
                     }
