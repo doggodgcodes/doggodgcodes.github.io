@@ -6,7 +6,10 @@ permissions:
   contents: read
   pull-requests: read
 engine: copilot
+model: gpt-5-nano
 safe-outputs:
+  threat-detection:
+    model: detection
   create-pull-request:
     allowed-files:
       - ai/features.js
