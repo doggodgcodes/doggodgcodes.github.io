@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V303 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V304 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V303 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V304 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1801,6 +1801,7 @@
               ];
 
               // chatgpt time function
+              // v304: bruh this is like an easy function to make just research instead of using ai you cant be too dependent on a tool
               function getTimePeriod() {
                 const hour = new Date().getHours();
                 if (hour >= 6 && hour < 12) {
@@ -2253,7 +2254,18 @@
                   return "We can talk about coding strategies, icosahedrons, math, or maybe food!";
                 }
                 if (lower.DG_includes("time")) {
-                  return getTimePeriod();
+                  return function(){
+                    const hour = new Date().getHours();
+                if (hour >= 6 && hour < 12) {
+                  return "MORNING";
+                } else if (hour >= 12 && hour < 18) {
+                  return "DAY";
+                } else if (hour >= 18 && hour < 22) {
+                  return "EVENING";
+                } else {
+                  return "NIGHT";
+                }
+                  };
                 }
                 if (lower.DG_includes("sleep")) {
                   return "I could snooze right now. Is it daytime?";
