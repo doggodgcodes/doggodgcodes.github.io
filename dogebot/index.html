@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V305 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V306 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V305 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V306 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -477,7 +477,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 18 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
+        <span>NEOCORE 19 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -717,30 +717,10 @@
               if (!this.bigramMap.has(biKey)) this.bigramMap.set(biKey, []);
               this.bigramMap.get(biKey).push(tokens[i + 1]);
 
-              if (i < tokens.length - 2) {
-                const triKey = tokens[i] + "_" + tokens[i + 1];
-                if (!this.trigramMap.has(triKey)) this.trigramMap.set(triKey, []);
-                this.trigramMap.get(triKey).push(tokens[i + 2]);
-              }
-
               if (i < tokens.length - 3) {
                 const quadKey = tokens[i] + "_" + tokens[i + 1] + "_" + tokens[i + 2];
                 if (!this.quadgramMap.has(quadKey)) this.quadgramMap.set(quadKey, []);
                 this.quadgramMap.get(quadKey).push(tokens[i + 3]);
-              }
-
-              // 🧬 Populate Pentagram Map Layer Space (5-Token Chain System Constraint)
-              if (i < tokens.length - 4) {
-                const pentaKey = tokens[i] + "_" + tokens[i + 1] + "_" + tokens[i + 2] + "_" + tokens[i + 3];
-                if (!this.pentagramMap.has(pentaKey)) this.pentagramMap.set(pentaKey, []);
-                this.pentagramMap.get(pentaKey).push(tokens[i + 4]);
-              }
-
-              // 🌌 Populate Hexagram Map Layer Space (6-Token Chain System Constraint)
-              if (i < tokens.length - 5) {
-                const hexaKey = tokens[i] + "_" + tokens[i + 1] + "_" + tokens[i + 2] + "_" + tokens[i + 3] + "_" + tokens[i + 4];
-                if (!this.hexagramMap.has(hexaKey)) this.hexagramMap.set(hexaKey, []);
-                this.hexagramMap.get(hexaKey).push(tokens[i + 5]);
               }
 
               // WHO THE HECK ARE YOU I CANT READ THIS CODE
