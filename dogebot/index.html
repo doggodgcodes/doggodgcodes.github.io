@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V306 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V307 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V306 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V307 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -477,7 +477,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 19 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
+        <span>NEOCORE 20 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -954,7 +954,7 @@
                   const candidates = scores.slice(0, 1);
                   // const candidates = scores.slice(0, 1);
 
-                  const exps = candidates.map(c => Math.exp(c.score / currentTemperature));
+                  const exps = candidates.map(c => Math.exp(c.score / baseTemperature));
                   const sum = exps.reduce((a, b) => a + b, 0);
 
                   let r = Math.random() * sum;
