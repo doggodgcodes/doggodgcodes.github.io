@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V318 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V319 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V318 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V319 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1971,7 +1971,7 @@
                     }
                   }
 
-                  if (modBools.includes(true)) {
+                  if (modBools.includes(false)) {
                     modOk = false;
                   }
                   
@@ -2534,7 +2534,13 @@
                       response += " i think i confused myself.";
                     }
                   }
-                  return Mod(response);
+                  let MOD = Mod(response);
+                  if (MOD == "call mod again") {
+                    response = Dogebot.generateResponse(text); // gotta generate a new response... or Mod() will return the same thing and we will loop forever.
+                    MOD = Mod(response); // call again (hopefully this creates a new version of the variable)
+                  } else {
+                    return MOD;
+                  }
                 }
                 // If neural generation failed, fall through to default
               }
