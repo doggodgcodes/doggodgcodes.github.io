@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V320 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V321 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V320 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V321 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1980,7 +1980,7 @@
                     return response.capitalize();
                   } else {
                     console.log("modOk: " + modOk);
-                    Mod(Dogebot.generateResponse(text));
+                    Mod(Dogebot.generateResponse(text), text);
                     // return ["...did I fall asleep on the keyboard again?","...","I'm not awake."][Math.floor(Math.random()*3)];
                   }
           }
@@ -2526,6 +2526,7 @@
 
                 if (document.getElementById("neuralToggle").checked) {
                   let response = Dogebot.generateResponse(text);
+                  const Text = text;
                   if (response && response.trim().length > 0) {  // ADD THIS CHECK
                   if (Math.random() > 0.9) {
                     if (Math.random() > 0.5) {
@@ -2534,7 +2535,7 @@
                       response += " i think i confused myself.";
                     }
                   }
-                  return Mod(response, text);
+                  return Mod(response, Text);
                 }
                 // If neural generation failed, fall through to default
               }
