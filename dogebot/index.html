@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V310 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V311 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V310 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V311 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1263,86 +1263,6 @@
             // the news is just some feature i guess
             // its good but the aero glass on the news bar is not good for rendering
             // dogebot probably wont get optimized
-
-            async function importChattingDataset(url) {
-              try {
-                const response = await fetch("https://cors-anywhere.followalong.com/" + url);
-                const rawData = await response.json();
-
-                // flatten nested role objects into clean text strings
-                const cleanedDataset = rawData.flatMap(conversation =>
-                conversation.map(msg => msg.content)
-                );
-
-                DAYDREAMING_DATA.push(...cleanedDataset);
-                console.log("updated training array:", DAYDREAMING_DATA);
-              } catch (error) {
-                console.error("error loading chatting dataset:", error);
-              }
-            }
-
-            // target the raw endpoint directly
-
-
-            async function importJsonlDataset(url) {
-              try {
-                const response = await fetch(url);
-                const text = await response.text();
-
-                const lines = text.split('\n');
-                let cleanedDataset = [];
-
-                for (let i = 0; i < lines.length; i++) {
-                  const line = lines[i].trim();
-                  if (line.length > 0) {
-                    const parsed = JSON.parse(line);
-                    if (parsed.messages) {
-                      for (let j = 0; j < parsed.messages.length; j++) {
-                        const msg = parsed.messages[j];
-                        if (msg.content) {
-                          cleanedDataset.push(msg.content);
-                        }
-                      }
-                    } else if (parsed.content) {
-                      cleanedDataset.push(parsed.content);
-                    } else {
-                      cleanedDataset.push(JSON.stringify(parsed));
-                    }
-                  }
-                }
-
-                DAYDREAMING_DATA.push(...cleanedDataset);
-                console.log("updated training array with jsonl data:", DAYDREAMING_DATA);
-              } catch (error) {
-                console.error("error loading jsonl dataset:", error);
-              }
-            }
-
-            async function importTextDataset(url) {
-              try {
-                const response = await fetch(url);
-                const rawText = await response.text();
-
-                const lines = rawText.split('\n');
-                let cleanedLines = [];
-
-                for (let i = 0; i < lines.length; i++) {
-                  const line = lines[i].trim();
-                  if (line.length > 0) {
-                    cleanedLines.push(line);
-                  }
-                }
-
-                DAYDREAMING_DATA.push(...cleanedLines);
-                console.log("added raw text lines directly to training array:", DAYDREAMING_DATA);
-              } catch (error) {
-                console.error("error fetching text file:", error);
-              }
-            }
-
-            // importTextDataset("https://huggingface.co/datasets/Jahid05/Shakespeare_sonnet154/raw/main/shakespeare_poems.txt");
-
-            // importJsonlDataset("https://huggingface.co/datasets/AliGamerz05/-facts-jsonl-en/raw/main/facts_dataset.jsonl");
 
             const news = [
               "Dogebot updates to version 197!",
@@ -2574,20 +2494,32 @@
                   return "Oh my meowers!";
                 }
 
-                // --- CRITICAL BACKUP OVERRIDE SYSTEM ---
-                // If the neural net toggle switch is checked on, bypass old static short strings completely!
-                // hint of confusion
                 if (document.getElementById("neuralToggle").checked) {
-                  let neuralGen = Dogebot.generateResponse(text);
-                  if (neuralGen && neuralGen.trim().length > 0) {  // ADD THIS CHECK
+                  let response = Dogebot.generateResponse(text);
+                  if (response && response.trim().length > 0) {  // ADD THIS CHECK
                   if (Math.random() > 0.9) {
                     if (Math.random() > 0.5) {
-                      neuralGen += " oh wait i confused myself.";
+                      response += " oh wait i confused myself.";
                     } else {
-                      neuralGen += " i think i confused myself.";
+                      response += " i think i confused myself.";
                     }
                   }
-                  return neuralGen.capitalize();
+                  const modArr = ["pain","meaningless","terrible","suck","pointless"]; // blocked words list, to keep things from going less positive
+                  let modOk = false;
+
+                  for (let i = 0; i < modArr.length; i++) {
+                    if (!response.DG_includes(modArr[i])) {
+                      modOk = true;
+                    } else if (response.DG_includes(modArr[i])) {
+                      modOk = false;
+                    }
+                  }
+                  
+                  if (modOk == true) {
+                    return response.capitalize();
+                  } else {
+                    return ["...did I fall asleep on the keyboard again?","...","I'm not awake."][Math.floor(Math.random()*3)];
+                  }
                 }
                 // If neural generation failed, fall through to default
               }
