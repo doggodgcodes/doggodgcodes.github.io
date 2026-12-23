@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V321 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V322 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V321 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V322 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1957,8 +1957,23 @@
               }
           // i wrote this
 
+          const modArr = ["pain","meaningless","terrible","suck","pointless"];
+          let modRecursions = 0;
+
+          for (let i = 0; i < DAYDREAMING_DATA.length; i++) {
+            for (let modArrI = 0; modArrI < modArr.length; modArrI++) {
+              const regex = new RegExp(String.raw`${modArr[modArrI]}`, "gi");
+              DAYDREAMING_DATA[i].replaceAll(regex, "");
+            }
+          }
+
+          // Add dataset cleaner to save recursion
+          // "If you are cleaning the dataset, why do you need the Mod() function anymore?"
+          // Because the Mod() function checks the response.
+          // Remember, in Dogebot, the user's messages are trained on.
+
           function Mod(response, text) {
-            const modArr = ["pain","meaningless","terrible","suck","pointless"]; // blocked words list, to keep things from going less positive
+            modRecursions++;
                   let modOk = false;
                   let modBools = [];
 
@@ -1981,7 +1996,9 @@
                   } else {
                     console.log("modOk: " + modOk);
                     Mod(Dogebot.generateResponse(text), text);
-                    // return ["...did I fall asleep on the keyboard again?","...","I'm not awake."][Math.floor(Math.random()*3)];
+                    if (modRecursions >= 100) {
+                      return ["...did I fall asleep on the keyboard again?","...","I'm not awake."][Math.floor(Math.random()*3)];
+                    }
                   }
           }
 
@@ -2526,7 +2543,6 @@
 
                 if (document.getElementById("neuralToggle").checked) {
                   let response = Dogebot.generateResponse(text);
-                  const Text = text;
                   if (response && response.trim().length > 0) {  // ADD THIS CHECK
                   if (Math.random() > 0.9) {
                     if (Math.random() > 0.5) {
@@ -2535,7 +2551,8 @@
                       response += " i think i confused myself.";
                     }
                   }
-                  return Mod(response, Text);
+                  modRecursions = 0;
+                  return Mod(response, text);
                 }
                 // If neural generation failed, fall through to default
               }
@@ -2554,7 +2571,8 @@
                   "I got this!"
                 ][Math.floor(Math.random()*8)];
               }
-              // Default: classic dogebot closing line, with BandLab lore
+              
+              // If all else fails, you know when you see this.
               return "I see you. I know you're there. Keep feeding me words...";
             }
 
@@ -2579,6 +2597,7 @@
               addTyping();
 
               // 3. ⚡️ THE V166 COMPUTATIONAL SHIELD
+              // "shield" it just trains while having the webpage open.
               await Dogebot.computeInTheGap(text, DAYDREAMING_DATA);
 
               setTimeout(() => {
@@ -2605,7 +2624,7 @@
                       Dogebot.trainSentence(interjection);
                     }
                     DAYDREAMING_DATA.push(interjection);
-                    addAiMessage("ai", aiName, `${interjection.capitalize()}.`);
+                    addAiMessage("ai", aiName, `${Mod(interjection, "aero").capitalize()}.`);
                   }, 1200);
                 }
 
