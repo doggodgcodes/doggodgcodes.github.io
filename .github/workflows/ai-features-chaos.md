@@ -8,8 +8,6 @@ permissions:
 engine: copilot
 model: gpt-5-mini
 safe-outputs:
-  threat-detection:
-    model: detection
   create-pull-request:
     allowed-files:
       - ai/features.js
