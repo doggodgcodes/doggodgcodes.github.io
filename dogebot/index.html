@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V314 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V315 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V314 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V315 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -2508,16 +2508,19 @@
                   }
                   const modArr = ["pain","meaningless","terrible","suck","pointless"]; // blocked words list, to keep things from going less positive
                   let modOk = false;
+                  let modBools = [];
 
                   for (let i = 0; i < modArr.length; i++) {
                     if (!response.toLowerCase().includes(modArr[i])) {
-                      modOk = true;
-                      console.log("Checked (counter at: " + i + ", and modOk: " + modOk);
+                      modBools.push(true);
                     } 
                     if (response.toLowerCase().includes(modArr[i])) {
-                      modOk = false;
-                      console.log("Checked (counter at: " + i + ", and modOk: " + modOk);
+                      modBools.push(false);
                     }
+                  }
+
+                  if (modBools.includes(true) {
+                    modOk = false;
                   }
                   
                   if (modOk == true) {
