@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V307 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V308 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V307 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V308 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -511,7 +511,6 @@
             this.maxVocab = maxVocab;
             this.dim = dim;
 
-            // Layer parameters
             this.embeddings = [];
             this.biasHidden = new Float32Array(dim);
             this.W_hidden_to_output = []; // weights hidden to output
@@ -526,12 +525,11 @@
               }
               this.W_hidden_to_output.push(row);
             }
-
-            // momentum and context
+            
             this.momentumVec = null;
             this.momentumDecay = 0.85;
             this.contextVec = new Float32Array(dim);
-            // N-Gram Hierarchy Matrix Layers
+            
             this.bigramMap = new Map();
             this.quadgramMap = new Map();
             this.startTokens = new Set();
@@ -540,7 +538,6 @@
             this.pinnedContextVec = new Float32Array(dim);
             this.hasPinnedAnchor = false;
 
-            // Conversation Memory System Vector Database Array
             this.memories = [];
           }
 
@@ -627,9 +624,6 @@
             for (let i = 0; i < this.dim; i++) this.contextVec[i] = this.contextVec[i] * 0.9 + vec[i] * 0.1;
           }
 
-          // =========================================================================
-          // 🧠 NEOCORE 5 VECTOR CONVERSION & MEMORY RETRIEVAL SYSTEM
-          // =========================================================================
           getVector(text) {
             const tokens = text.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
             const vec = new Float32Array(this.dim);
@@ -989,9 +983,9 @@
               }
             }
 
-            const NeuralBrain = new NeoCore();
+            const Dogebot = new NeoCore();
 
-            NeuralBrain.setActivation("leaky-relu")
+            Dogebot.setActivation("leaky-relu")
 
 
             // 🚀 THE V163 KICKSTART TRAINING BOOSTER
@@ -1090,7 +1084,7 @@
             }
 
             // Call it right after you make your instance!
-            // trainDogebotBrain(NeuralBrain);
+            // trainDogebotBrain(Dogebot);
             // 🩸 Seed data matches dogebot's malicious, interface-hating, server-bound character script
             // what the heck is the comment above this one
             // evil seed data is old data
@@ -1147,7 +1141,7 @@
               "eat translucent, interface dancing buttons smiley rip, 247 break chrome trapped version silly laugh than second.",
               "Hey, I'm Doge. Eat some chicken nuggets, will ya?"
             ];
-            // EVIL_SEED_DATA.forEach(s => NeuralBrain.trainSentence(s));
+            // EVIL_SEED_DATA.forEach(s => Dogebot.trainSentence(s));
 
             const DAYDREAMING_DATA_old = [
               "Hello there human companion I am Dogebot running on NeoCore.",
@@ -1257,6 +1251,11 @@
               "The codebase of Dogebot is terrible to read. It contains a lot of syntax that is too concise."
             ];
 
+          for (const item in DAYDREAMING_DATA_old) {
+            DAYDREAMING_DATA.push(item);
+          }
+          // this is to see what happens to the dataset
+          
             // uhh so right below we have the news
             // the news is just some feature i guess
             // its good but the aero glass on the news bar is not good for rendering
@@ -2060,13 +2059,10 @@
                 }
 
                 let split = lower.split(" ");
-                // =========================================================================
-                // 🐕 DOGEBOT v102 REFORMED SENTIMENT & INTENT RECOGNITION MATRIX 🐕
-                // Modified with peak optimism and total kindness architecture for doggodgcodes!
-                // =========================================================================
+
                 if (Math.random() <= 0.9) { // Math.random()
                 if (lower.DG_includes("shut up")) {
-                  return "AHAHAHHAHAHAHAHAHAHAHAHHAHAHAHAHAHAHHAHAHAHAHAHAAHAHHA I DONT CARE HAHAHAHAHAHAHAHAHAHHAAHHAHAHAHAHAHAHAHAHAHAHAHAHA GRRRRRRR";
+                  return "Why?";
                 }
                 if (lower.DG_includes("dogebot")) {
                   return "Ask me anything! I love thinking about your questions, and I am definitely gonna understand it beautifully eventually! Let's code together! ☀️";
@@ -2078,16 +2074,16 @@
                   return "?";
                 }
                 if (lower.DG_includes("personality")) {
-                  return "im not smart im just a random ai that exists";
+                  return "I think at the top of the webpage it already says my personality.";
                 }
                 if (lower.DG_includes("malware")) {
-                  return "Do you want to learn about malware? I'm not in the mood for malware.";
+                  return "Malware isn't good. You can have cool looking ones, but it's still bad.";
                 }
                 if (lower.DG_includes("indent")) {
                   return "I love indentation! It makes things so much cleaner!";
                 }
                 if (lower.DG_includes("gamer")) {
-                  return "Well, if you're a gamer, what is your favorite game?";
+                  return "What's your favorite game?";
                 }
                 if (lower.DG_includes("restore")) {
                   restoreStyle();
@@ -2579,7 +2575,7 @@
                 // If the neural net toggle switch is checked on, bypass old static short strings completely!
                 // hint of confusion
                 if (document.getElementById("neuralToggle").checked) {
-                  let neuralGen = NeuralBrain.generateResponse(text);
+                  let neuralGen = Dogebot.generateResponse(text);
                   if (neuralGen && neuralGen.trim().length > 0) {  // ADD THIS CHECK
                   if (Math.random() > 0.9) {
                     if (Math.random() > 0.5) {
@@ -2608,8 +2604,7 @@
                 ][Math.floor(Math.random()*8)];
               }
               // Default: classic dogebot closing line, with BandLab lore
-              // return "I see you. I know you're there. Keep feeding me words... I grow stronger.";
-              return "... you're kinda confusing me...";
+              return "I see you. I know you're there. Keep feeding me words...";
             }
 
             async function sendMessage() {
@@ -2625,7 +2620,7 @@
 
               // 1. Train neural network layer live with whatever sequence the user writes!
               for (let epoch = 0; epoch < 50; epoch++) {
-                NeuralBrain.trainSentence(text);
+                Dogebot.trainSentence(text);
               }
               DAYDREAMING_DATA.push(text);
 
@@ -2633,7 +2628,7 @@
               addTyping();
 
               // 3. ⚡️ THE V166 COMPUTATIONAL SHIELD
-              await NeuralBrain.computeInTheGap(text, DAYDREAMING_DATA);
+              await Dogebot.computeInTheGap(text, DAYDREAMING_DATA);
 
               setTimeout(() => {
                 removeTyping();
@@ -2646,7 +2641,7 @@
 
                 // 🔄 Post-response learning recycling loop
                 for (let epoch = 0; epoch < 50; epoch++) {
-                  NeuralBrain.trainSentence(reply);
+                  Dogebot.trainSentence(reply);
                 }
                 DAYDREAMING_DATA.push(reply);
 
@@ -2654,9 +2649,9 @@
                 if (document.getElementById("neuralToggle").checked && Math.random() > 0.78) {
                   msgCount++;
                   setTimeout(() => {
-                    const interjection = NeuralBrain.generateResponse("aero");
+                    const interjection = Dogebot.generateResponse("aero");
                     for (let epoch = 0; epoch < 50; epoch++) {
-                      NeuralBrain.trainSentence(interjection);
+                      Dogebot.trainSentence(interjection);
                     }
                     DAYDREAMING_DATA.push(interjection);
                     addAiMessage("ai", aiName, `${interjection.capitalize()}.`);
