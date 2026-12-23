@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V308 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V309 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V308 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V309 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1251,8 +1251,11 @@
               "The codebase of Dogebot is terrible to read. It contains a lot of syntax that is too concise."
             ];
 
-          for (const item in DAYDREAMING_DATA_old) {
-            DAYDREAMING_DATA.push(item);
+          for (let i = 0; i < DAYDREAMING_DATA_old.length; i++) {
+            DAYDREAMING_DATA.push(DAYDREAMING_DATA_old[i]);
+          }
+          for (let i = 0; i < EVIL_SEED_DATA.length; i++) {
+            DAYDREAMING_DATA.push(EVIL_SEED_DATA_old[i]);
           }
           // this is to see what happens to the dataset
           
