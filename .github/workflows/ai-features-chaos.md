@@ -6,7 +6,7 @@ permissions:
   contents: read
   pull-requests: read
 engine: copilot
-model: gpt-5-nano
+model: gpt-5-mini
 safe-outputs:
   threat-detection:
     model: detection
