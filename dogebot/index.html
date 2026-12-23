@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V324 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V325 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V324 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V325 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -477,7 +477,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 20 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
+        <span>NEOCORE 22 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -824,21 +824,33 @@
           formatText(text) {
             const words = text.split(" ");
             let out = [];
+            let comma = false;
             for (let i = 0; i < words.length; i++) {
-              let w = words[i];
+              comma = false;
+              let word = words[i];
               if (!w) {
                 continue;
               }
               if (i === 0 || out[out.length - 1]?.endsWith(".")) { 
-                w = w.charAt(0).toUpperCase() + w.slice(1);
+                word = word.charAt(0).toUpperCase() + word.slice(1);
               }
 
+              if (!i == words.length && !i == 0) {
+                const commaAfter = ["but","i","and","or","so","yet","is"]
+                for (let commaAfterI = 0; commaAfterI < commaAfter.length; commaAfterI++) {
+                  if (words[i+1] == commaAfter[commaAfterI]) {
+                    comma = true;
+                  }
+                }
+              } // if statement, because if its out of bounds we might get an error. also english exists ig. idk if modern js engines (V8, SpiderMonkey) do a wrap around bounds thing, but this is better overall
               // add commas
               
               if (i == words.length) {
-                out.push(w + ".");
+                out.push(word + ".");
+              } else if (comma == true) {
+                out.push(word + ",");
               } else {
-                out.push(w);
+                out.push(word);
               }
             }
             
