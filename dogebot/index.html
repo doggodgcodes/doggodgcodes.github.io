@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V323 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V324 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V323 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V324 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -820,6 +820,7 @@
             };
             loop();
           }
+          
           formatText(text) {
             const words = text.split(" ");
             let out = [];
@@ -831,13 +832,16 @@
               if (i === 0 || out[out.length - 1]?.endsWith(".")) { 
                 w = w.charAt(0).toUpperCase() + w.slice(1);
               }
-              const r = Math.random();
-              if (i < words.length - 1) {
-                if (r < 0.08) w += ",";
-                else if (r < 0.09) w += ".";
+
+              // add commas
+              
+              if (i == words.length) {
+                out.push(w + ".");
+              } else {
+                out.push(w);
               }
-              out.push(w);
             }
+            
             // if (Math.random() > 0.5) {
               //   out.push(" :3");
               // }
@@ -849,6 +853,7 @@
                 }
                 return out.join(" ");
               }
+          // end formatText function. this comment is here because the indentation here is terrible.
 
               // =========================================================================
               // 🔮 SEQUENCE GENERATION WITH MULTI-TIER FILTER MATRIX
@@ -1974,6 +1979,7 @@
 
           function Mod(response, text) {
             modRecursions++;
+            console.log("recursions: " + modRecursions);
                   let modOk = true; // initialize as true unlike before so then the if statements can prove it wrong
                   let modBools = [];
 
