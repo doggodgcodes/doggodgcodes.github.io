@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V322 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V323 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -468,7 +468,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V322 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V323 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1974,7 +1974,7 @@
 
           function Mod(response, text) {
             modRecursions++;
-                  let modOk = false;
+                  let modOk = true; // initialize as true unlike before so then the if statements can prove it wrong
                   let modBools = [];
 
                   for (let i = 0; i < modArr.length; i++) {
@@ -1995,11 +1995,12 @@
                     return response.capitalize();
                   } else {
                     console.log("modOk: " + modOk);
-                    Mod(Dogebot.generateResponse(text), text);
                     if (modRecursions >= 100) {
                       return ["...did I fall asleep on the keyboard again?","...","I'm not awake."][Math.floor(Math.random()*3)];
                     }
+                    Mod(Dogebot.generateResponse(text), text);
                   }
+              
           }
 
               function getReply(text) {
