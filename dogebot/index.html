@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V338 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V339 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -469,7 +469,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V338 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V339 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -478,7 +478,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 24 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
+        <span>NEOCORE 25 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -626,7 +626,7 @@
           }
 
           getVector(text) {
-            const tokens = text.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
+            const tokens = text.toLowerCase()).split(/\s+/).filter(Boolean);
             const vec = new Float32Array(this.dim);
             if (tokens.length === 0) { 
               return vec;
@@ -697,7 +697,7 @@
           // 📉 BACKPROPAGATION TRAINING MATRIX LOOP
           // =========================================================================
           trainSentence(text) {
-            const tokens = text.toLowerCase().replace(/\./g, "").split(/\s+/).filter(Boolean);
+            const tokens = text.toLowerCase().split(/\s+/).filter(Boolean);
 
             if (tokens.length < 2) return;
 
@@ -782,7 +782,7 @@
               // Process conversational retrieval matrix and combine tracking points contextually
               this.retrieveAndBlendMemories(userText);
 
-              const tokens = userText.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
+              const tokens = userText.toLowerCase().split(/\s+/).filter(Boolean);
               if (tokens.length > 0) {
                 let firstWordIdx = this.vocabMap.get(tokens[0]) ?? this.registerWord(tokens[0]);
                 for (let d = 0; d < this.dim; d++) {
@@ -963,7 +963,7 @@
                   scores.sort((a, b) => b.score - a.score);
                   // const candidates = scores.slice(0, topK);
                   // const candidates = scores.filter(c => c.score >= scores[0].score - 0.5).slice(0, topK);
-                  const candidates = scores.slice(0, 1);
+                  const candidates = scores.slice(0, topK);
                   // const candidates = scores.slice(0, 1);
 
                   const exps = candidates.map(c => Math.exp(c.score / baseTemperature));
@@ -1003,7 +1003,7 @@
 
             const Dogebot = new NeoCore();
 
-            Dogebot.setActivation("leaky-relu")
+            Dogebot.setActivation("relu")
 
 
           // reaction api
