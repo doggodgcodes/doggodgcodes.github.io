@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V341 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V342 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -469,7 +469,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V341 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V342 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -478,7 +478,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 25 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
+        <span>NEOCORE 26 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -517,6 +517,7 @@
             this.W_hidden_to_output = []; // weights hidden to output
             this.biasOutput = new Float32Array(dim);
             this.learningRate = 0.05;
+            this.embeddingRate = 0.1;
             this.activationName = "relu";
 
             for (let i = 0; i < dim; i++) {
@@ -769,7 +770,7 @@
 
               for (let h = 0; h < this.dim; h++) {
                 this.biasHidden[h] += this.learningRate * deltaHidden[h];
-                this.embeddings[a][h] += this.learningRate * deltaHidden[h];
+                this.embeddings[a][h] += this.learningRate * this.embeddingRate * deltaHidden[h];
               }
             }
           }
