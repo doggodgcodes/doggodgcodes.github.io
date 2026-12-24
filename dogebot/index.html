@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V333 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V334 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -469,7 +469,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V333 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V334 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -1004,6 +1004,44 @@
             const Dogebot = new NeoCore();
 
             Dogebot.setActivation("leaky-relu")
+
+
+          // reaction api
+
+          class reaction_API {
+            #IAPI {} // internal api
+
+            constructor() {
+              this.#IAPI.reactionPairs = {};
+            }
+
+            #IAPI.get(name) {
+                return this.reactionPairs[reactionName];
+            }
+
+            Send_reaction(name, msg = "") {
+              const div = document.createElement("div");
+              div.className = "message ai";
+              if (msg == "" || msg == undefined || msg == null) {
+                div.innerHTML = `<b>${aiName}:</b> <br><br><img src="${this.#IAPI.get(name)}">`;
+              } else {
+                div.innerHTML = `<b>${aiName}:</b> ${msg}<br><br><img src="${this.#IAPI.get(name)}">`;
+              }
+              document.getElementById("chat").appendChild(div); // oops almost used wrong variable
+              document.getElementById("chat").scrollTop = document.getElementById("chat").scrollHeight;
+            } // you should fix xss vulnerability later
+
+            Register_reaction(name, url) {
+              this.#IAPI.reactionPairs[name] = url;
+            }
+          // this method does have a bit of AI generated functionality from generated 7 months ago
+          // only thing I wouldn't know how to do is the scroll height thingy
+          // otherwise its pretty simple
+          }
+
+          const reactionAPI = new reaction_API();
+          // finally not asking AI to implement something in Dogebot
+          // NeoCore is frustrating
 
 
             // 🚀 THE V163 KICKSTART TRAINING BOOSTER
