@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V343 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V344 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -469,7 +469,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V343 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V344 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -478,7 +478,7 @@
       <button onclick="sendMessage()" class="fadein-zoom">SEND</button>
 
       <div class="toggle-container">
-        <span>NEOCORE 26 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
+        <span>NEOCORE 27 BY DOGGODGCODES & GEMINI & CHATGPT:</span>
         <label class="switch">
           <input type="checkbox" id="neuralToggle" checked>
           <span class="slider"></span>
@@ -679,8 +679,13 @@
             const queryVec = this.getVector(userText);
 
             // Store current message vector inside historical memory slots
+            if (this.memories.length > 20) {
+              this.memories.splice(0, 1);
+            }
             this.memories.push({ text: userText, vector: queryVec });
-            if (this.memories.length < 2) return;
+            if (this.memories.length < 2) { 
+              return;
+            }
 
             const scores = [];
             // Compare current state query with all stored conversation memory slots
