@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V344 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V345 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -37,17 +37,6 @@
         text-align: center;
 
         background-color: lightskyblue;
-        /* soft Aero gradient (not flat, not neon) */
-        /*
-        background:
-        linear-gradient(
-        135deg,
-        #a7d4ff 0%,
-        #dff3ff 45%,
-        #dcd6ff 100%
-        );
-        */
-
         background-size: 300% 300%;
         background-image: linear-gradient(rgba(170,220,255,0.35),rgba(220,214,255,0.35)), url("https://frutigeraeroarchive.org/images/wallpapers/asadal_stock/asadal_stock_114.jpg");
         background-size: cover;
@@ -458,7 +447,7 @@
         background: transparent;
       }
       .dataset-menu {
-        background-color: #222222;
+        background-color: #4444449a;
         border-radius: 20px;
         padding: 10px;
         margin: 10px;
@@ -469,7 +458,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V344 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V345 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -681,8 +670,11 @@
             // Store current message vector inside historical memory slots
             if (this.memories.length > 20) {
               this.memories.splice(0, 1);
+            } // cant have too many, also i dont think the memory feature does much.
+            if (this.memories.length < 20) {
+              this.memories.push({ text: userText, vector: queryVec });
             }
-            this.memories.push({ text: userText, vector: queryVec });
+            DG_NOSTOPRUNTIME_ASSERT((this.memories.length < 20), "this.memories (NeoCore) is over the length limit");
             if (this.memories.length < 2) { 
               return;
             }
@@ -697,7 +689,6 @@
 
             scores.sort((a, b) => b.similarity - a.similarity);
 
-            // Dynamically safely calculate optimal cluster matching sizes (top 3-7 memories)
             const topCount = Math.min(Math.max(3, Math.min(7, scores.length)), scores.length);
             const topMemories = scores.slice(0, topCount);
 
@@ -2703,11 +2694,13 @@
                 // Old stock image rarity: 0.59
                 // kinda new games rarity: 0.90
                 // kinda new image rarity: 0.90
+                // prev game rarity is 0.9999
+                // prev image rarity is 0.9998
                 const rnd = Math.random();
-                if (rnd > 0.9999) {
+                if (rnd > 0.999) {
                   setTimeout(gameEmbed, 1000);
                   msgCount++;
-                } else if (rnd > 0.9998) {
+                } else if (rnd > 0.998) {
                   setTimeout(addImage, 1000);
                   msgCount++;
                 }
@@ -2725,7 +2718,7 @@
 
             // Replace your old window.onload block completely with this master anchor!
             document.addEventListener("DOMContentLoaded", () => {
-              console.log("DOGEBOT REPOSITORY ARCHITECTURE: DOM fully baked and initialized!");
+              console.log("DOM loaded");
 
               // Message 1: The immediate jump-start
               setTimeout(() => {
@@ -2755,4 +2748,5 @@
 
             </body>
           </html>
-          <!-- Coded by dogebot, doggodgcodes, doggodgcodes, Gemini 3.5, and GPT 4.1 and GPT 5 and Gemini 3.6 -->
+          <!-- Coded by Grok, dogebot, doggodgcodes, doggodgcodes, Gemini 3.5, and GPT 4.1 and GPT 5 and Gemini 3.6 and Copilot -->
+<!-- trying to take back understanding of this codebase, maintaining dogebot without understand feels a bit wrong and just isnt as fun as programming a project -->
