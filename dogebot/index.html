@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link id="ico" rel="icon" type="image/png" href="https://img.icons8.com/ios7/600w/40C057/grok.png">
-    <title>DOGEBOT V342 • ENJOY THE ICOSAHEDRON</title>
+    <title>DOGEBOT V343 • ENJOY THE ICOSAHEDRON</title>
     <style id="css">
       /* =========================================================
       💎 DOGEBOT v120 — Balanced Aero Gloss Hybrid
@@ -469,7 +469,7 @@
   <body class="fadein-zoom">
     <div id="news-thingy"></div>
 
-    <h1 id="title">🐕 DOGEBOT V342 • ENJOY THE ICOSAHEDRON</h1>
+    <h1 id="title">🐕 DOGEBOT V343 • ENJOY THE ICOSAHEDRON</h1>
     <p>Smart • Kind • Calculates • Chatty • Great</p>
 
       <div id="chat"></div>
@@ -499,6 +499,16 @@
         const newsName = "PROBABLY NOT ACCURATE NEWS FROM THE ICOSAHEDRON: ";
         const placeholders = ["Ask dogebot a question...", "Ask dogebot to do basic arithmetic..."];
         const datasets_id = []; // for each individual panel for configuring dogebot datasets
+        function DG_ASSERT(condition, dbgText) {
+          if (!condition) { // if the condition is false, throw error w/ debug text
+            throw new Error("ASSERTION: " + dbgText);
+          }
+        }
+        function DG_NOSTOPRUNTIME_ASSERT(condition, dbgText) {
+          if (!condition) { // if the condition is false, throw error w/ debug text without stopping execution
+            console.error("ASSERTION (not runtime blocking): " + dbgText);
+          }
+        }
 
           // v292: coding style shouldn't usually use arguments and methods split over multiple lines unless the line has too many characters in it
         // Neocore
@@ -1444,21 +1454,13 @@
             let msgCount = 0;
 
             String.prototype.capitalize = function() {
-              if (this.length === 0) { 
-                return this;
-              }
               return this.charAt(0).toUpperCase() + this.slice(1).toLowerCase();
             };
             String.prototype.reverse = function() {
-              if (this.length === 0) { 
-                return this;
-              }
               return this.split('').reverse().join('');
             };
             String.prototype.DG_includes = function(substring) {
-              if (this.length === 0) {
-                return this;
-              }
+              DG_NOSTOPRUNTIME_ASSERT((!substring), "DG_includes substring has no content or does not exist");
               if (this.split(" ").includes(substring)) {
                 return true;
               } else if (this.includes(substring) && Math.random() > 0.9) {
