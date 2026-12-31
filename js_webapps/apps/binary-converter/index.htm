@@ -12,7 +12,10 @@
     <h1>Binary converter!</h1>
     <p><small>bye 2026!</small></p>
     <hr>
-    <button id="btn"></button>
+    <button id="tochar">set to text</button>
+    <button id="toint">set to number</button>
+    <hr>
+    <button id="btn">convert</button>
     <textarea id="to">
       11111101011
     </textarea>
@@ -26,13 +29,33 @@
       const to = $("to");
       const res = $("res");
       const btn = $("btn");
+      const tocharbtn = $("tocharbtn");
+      const tointbtn = $("tointbtn");
+      let mode = "int";
+
+      tocharbtn.addEventListener("click", function(){
+        mode = "char";
+      });
+      tointbtn.addEventListener("click", function(){
+        mode = "int";
+      });
 
       btn.addEventListener("click", function(){
-        let mult = 1;
+        res.innerText = "";
         const bin = to.innerText.split();
         for (let ii = 0; ii < bin.length; ii++) {
+          let binres = 0;
+          let mult = 1;
           for(let i = 0; i < bin[ii].length; i++){
-            
+            if (bin[ii].reverse()[i] == "1"){
+              binres += mult;
+            }
+            mult *= 2;
+          }
+          if (mode == "int"){
+            res.innerText += binres;
+          } else if (mode == "char" || mode == "string") {
+            res.innerText += String.fromCharCode(binres);
           }
         }
         mult = 1;
