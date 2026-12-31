@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>binary converter - doggodgcodes</title>
+    <style>
+      body {
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Binary converter!</h1>
+    <p><small>bye 2026!</small></p>
+    <hr>
+    <button id="btn"></button>
+    <textarea id="to">
+      11111101011
+    </textarea>
+    <br>
+    <br>
+    <h4 id="res"></h4>
+    <script>
+      function $(id) {
+        return document.getElementById(id);
+      }
+      const to = $("to");
+      const res = $("res");
+      const btn = $("btn");
+
+      btn.addEventListener("click", function(){
+        let mult = 1;
+        const bin = to.innerText.split();
+        for (let ii = 0; ii < bin.length; ii++) {
+          for(let i = 0; i < bin[ii].length; i++){
+            
+          }
+        }
+        mult = 1;
+      });
+    </script>
+  </body>
+</html>
