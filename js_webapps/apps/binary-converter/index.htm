@@ -42,7 +42,7 @@
       });
 
       btn.addEventListener("click", function(){
-        res.innerText = "";
+        res.value = "";
         const bin = to.innerText.split();
         for (let ii = 0; ii < bin.length; ii++) {
           let binres = 0;
@@ -54,9 +54,9 @@
             mult *= 2;
           }
           if (mode == "int"){
-            res.innerText += binres;
+            res.value += binres;
           } else if (mode == "char" || mode == "string") {
-            res.innerText += String.fromCharCode(binres);
+            res.value += String.fromCharCode(binres);
           }
         }
         mult = 1;
