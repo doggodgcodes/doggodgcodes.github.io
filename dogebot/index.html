@@ -1457,13 +1457,17 @@
               return this.split('').reverse().join('');
             };
             String.prototype.DG_includes = function(substring) {
+              let boolarr = [];
+              const split = substring.split();
               DG_NOSTOPRUNTIME_ASSERT((!substring), "DG_includes substring has no content or does not exist");
+              for (let i = 0; i < split.length(); i++) {
               if (this.split(" ").includes(substring)) {
-                return true;
+                boolarr[i] = true;
               } else if (this.includes(substring) && Math.random() > 0.9) {
-                return true;
+                boolarr[i] = true;
               } else {
-                return false;
+                boolarr[i] = false;
+              }
               }
             };
             // Handle UI status switches visually
