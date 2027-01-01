@@ -282,3 +282,228 @@ DG_restricted_bytebeat("#4AAAA+kUr0dIo0TcyMLHQBAA"); // my function call, i will
 
   middle.appendChild(terminal);
 })();
+
+// ==========================================
+// AI FEATURES - UTILITY SUITE
+// ==========================================
+
+(function () {
+  const middle = DG_restricted_Get("middle");
+  const bottom = DG_restricted_Get("bottom");
+
+  if (!middle || !bottom) {
+    console.warn("AI utility suite: missing containers.");
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.textContent = `
+  #ai-utility-suite {
+    padding: 16px;
+    margin: 12px 0;
+    border: 2px solid #22d3ee;
+    border-radius: 12px;
+    background: #071923;
+    color: #cffafe;
+    font-family: monospace;
+  }
+
+  #ai-utility-suite button,
+  #ai-utility-suite input {
+    box-sizing: border-box;
+    margin: 5px;
+    border-radius: 6px;
+    font-family: monospace;
+  }
+
+  #ai-utility-suite button {
+    padding: 9px 14px;
+    background: #0891b2;
+    color: white;
+    border: 1px solid #67e8f9;
+    cursor: pointer;
+  }
+
+  #ai-utility-suite button:hover,
+  #ai-utility-suite button[aria-pressed="true"] {
+    background: #22d3ee;
+    color: #071923;
+  }
+
+  #ai-utility-suite input {
+    width: 90px;
+    padding: 8px;
+    border: 1px solid #67e8f9;
+    background: #020617;
+    color: #cffafe;
+  }
+
+  #ai-timer-status {
+    min-height: 24px;
+  }
+
+  .ai-cursor-spark {
+    position: fixed;
+    z-index: 999998;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: #67e8f9;
+    box-shadow: 0 0 12px #22d3ee;
+    animation: ai-spark-fade 0.6s ease-out forwards;
+  }
+
+  @keyframes ai-spark-fade {
+    to {
+      opacity: 0;
+      transform: scale(0) translateY(12px);
+    }
+  }
+
+  .ai-glitch-mode h1,
+  .ai-glitch-mode h2,
+  .ai-glitch-mode h3,
+  .ai-glitch-mode p,
+  .ai-glitch-mode button {
+    text-shadow: 2px 0 #ff0088, -2px 0 #00ffff;
+  }
+  `;
+
+  document.head.appendChild(style);
+
+  const suite = document.createElement("section");
+  suite.id = "ai-utility-suite";
+  suite.innerHTML = `
+    <h2>AI UTILITY SUITE</h2>
+    <p>Small tools for an otherwise chaotic webpage.</p>
+    <div>
+      <button id="ai-trail-toggle" type="button" aria-pressed="false">
+        Cursor trail: off
+      </button>
+      <button id="ai-glitch-toggle" type="button" aria-pressed="false">
+        Glitch text: off
+      </button>
+      <button id="ai-shuffle-toggle" type="button">
+        Shuffle colors
+      </button>
+    </div>
+    <div>
+      <label for="ai-timer-input">Timer seconds</label>
+      <input id="ai-timer-input" type="number" min="1" max="3600" value="10">
+      <button id="ai-timer-start" type="button">Start timer</button>
+      <button id="ai-timer-stop" type="button">Stop timer</button>
+    </div>
+    <p id="ai-timer-status" aria-live="polite">Timer ready.</p>
+  `;
+
+  middle.appendChild(suite);
+
+  const trailToggle = document.getElementById("ai-trail-toggle");
+  const glitchToggle = document.getElementById("ai-glitch-toggle");
+  const shuffleButton = document.getElementById("ai-shuffle-toggle");
+  const timerInput = document.getElementById("ai-timer-input");
+  const timerStart = document.getElementById("ai-timer-start");
+  const timerStop = document.getElementById("ai-timer-stop");
+  const timerStatus = document.getElementById("ai-timer-status");
+
+  let trailActive = false;
+  let timerId = null;
+  let timerDeadline = 0;
+
+  function createSpark(event) {
+    if (!trailActive) return;
+
+    const spark = document.createElement("div");
+    spark.className = "ai-cursor-spark";
+    spark.style.left = event.clientX + "px";
+    spark.style.top = event.clientY + "px";
+    document.body.appendChild(spark);
+
+    spark.addEventListener("animationend", function () {
+      spark.remove();
+    });
+  }
+
+  document.addEventListener("pointermove", createSpark);
+
+  trailToggle.addEventListener("click", function () {
+    trailActive = !trailActive;
+    trailToggle.setAttribute("aria-pressed", String(trailActive));
+    trailToggle.textContent = "Cursor trail: " + (trailActive ? "on" : "off");
+  });
+
+  glitchToggle.addEventListener("click", function () {
+    const glitchActive = document.body.classList.toggle("ai-glitch-mode");
+    glitchToggle.setAttribute("aria-pressed", String(glitchActive));
+    glitchToggle.textContent = "Glitch text: " + (glitchActive ? "on" : "off");
+  });
+
+  shuffleButton.addEventListener("click", function () {
+    const hue = Math.floor(Math.random() * 360);
+    document.querySelectorAll(".ai-takeover, #ai-utility-suite")
+      .forEach(function (element, index) {
+        element.style.backgroundColor =
+          "hsl(" + ((hue + index * 47) % 360) + ", 55%, 12%)";
+      });
+  });
+
+  function stopTimer(message) {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    timerStatus.textContent = message;
+  }
+
+  timerStart.addEventListener("click", function () {
+    const seconds = Math.max(
+      1,
+      Math.min(3600, Number.parseInt(timerInput.value, 10) || 10)
+    );
+
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+    }
+
+    timerDeadline = Date.now() + seconds * 1000;
+    timerStatus.textContent = "Timer: " + seconds + " seconds";
+
+    timerId = window.setInterval(function () {
+      const remaining = Math.max(
+        0,
+        Math.ceil((timerDeadline - Date.now()) / 1000)
+      );
+
+      if (remaining === 0) {
+        stopTimer("Timer complete.");
+        suite.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.03)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 700 }
+        );
+      } else {
+        timerStatus.textContent = "Timer: " + remaining + " seconds";
+      }
+    }, 250);
+  });
+
+  timerStop.addEventListener("click", function () {
+    stopTimer("Timer stopped.");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+
+    if (trailActive) {
+      trailToggle.click();
+    }
+    if (document.body.classList.contains("ai-glitch-mode")) {
+      glitchToggle.click();
+    }
+    stopTimer("Timer stopped.");
+  });
+})();
