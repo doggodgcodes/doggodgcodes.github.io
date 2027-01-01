@@ -459,7 +459,7 @@ DG_restricted_bytebeat("#4AAAA+kUr0dIo0TcyMLHQBAA"); // my function call, i will
   timerStart.addEventListener("click", function () {
     const seconds = Math.max(
       1,
-      Math.min(3600, Number.parseInt(timerInput.value, 10) || 10)
+      Math.min(3600, Number.parseInt(timerInput.value, 10) || 10),
     );
 
     if (timerId !== null) {
@@ -472,7 +472,7 @@ DG_restricted_bytebeat("#4AAAA+kUr0dIo0TcyMLHQBAA"); // my function call, i will
     timerId = window.setInterval(function () {
       const remaining = Math.max(
         0,
-        Math.ceil((timerDeadline - Date.now()) / 1000)
+        Math.ceil((timerDeadline - Date.now()) / 1000),
       );
 
       if (remaining === 0) {
@@ -483,7 +483,7 @@ DG_restricted_bytebeat("#4AAAA+kUr0dIo0TcyMLHQBAA"); // my function call, i will
             { transform: "scale(1.03)" },
             { transform: "scale(1)" },
           ],
-          { duration: 700 }
+          { duration: 700 },
         );
       } else {
         timerStatus.textContent = "Timer: " + remaining + " seconds";
