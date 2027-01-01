@@ -271,10 +271,13 @@ DG_restricted_bytebeat("#4AAAA+kUr0dIo0TcyMLHQBAA"); // my function call, i will
       sandbox=""
       srcdoc="
       <body style='background:#090909;color:#00ff88;font-family:monospace;padding:15px'>
-        <h3>WEBPAGE TERMINAL v0.1</h3>
+        <h3>WEBPAGE TERMINAL v0.2</h3>
         <p>System operational.</p>
           <p>Awaiting absolutely nothing.</p>
             <p>01100001 01101001</p>
+            <br>
+            <br>
+            <p>woah</p>
             </body>
             ">
           </iframe>
